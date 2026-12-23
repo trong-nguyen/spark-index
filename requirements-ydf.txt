@@ -1,0 +1,4 @@
+absl-py==2.5.1
+numpy==1.26.4
+protobuf==5.29.6
+ydf==0.8.0
