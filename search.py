@@ -156,12 +156,16 @@ def main():
     parser.add_argument("-k",type=int,default=5,choices=range(1,101),metavar="K")
     args=parser.parse_args()
     s=Search()
+    from registry import Registry,INDEX
+    registry=Registry(s) if INDEX.exists() else None
     if args.command=="list":
-        out=dict(catalog=s.catalog,missing=s.missing)
+        out=dict(catalog=s.catalog,missing=s.missing,registered=sorted(registry.by_key) if registry else [])
     elif args.command=="code":
         out=s.code(args.repo,args.query,args.line)
+        if registry:
+            out["registrations"]=registry.reverse(args.repo,args.query,args.line)
     elif args.command=="feature":
-        out=s.feature(args.query)
+        out=registry.forward(args.query) if registry and ":" in args.query else s.feature(args.query)
     else:
         out=s.find(args.query,args.k,args.repo,"test" if args.command=="tests" else "code")
     print(json.dumps(out,indent=2))

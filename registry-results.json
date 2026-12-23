@@ -1,0 +1,18 @@
+{
+  "keys": 2400,
+  "edges": 4031,
+  "unresolved": [],
+  "registrations": {
+    "livy": 168,
+    "delta": 460,
+    "gluten": 465,
+    "spark": 1526,
+    "velox": 4
+  },
+  "categories": {
+    "config": 1677,
+    "sql": 674,
+    "table": 49
+  },
+  "seconds": 2.494
+}
