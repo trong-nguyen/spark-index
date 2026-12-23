@@ -1,0 +1,35 @@
+decimal-sum|Decimal SUM overflow|fixed point arithmetic ansi precision grouped totals aggregation|spark:Sum.scala gluten:backends-velox/*/HashAggregateExecTransformer.scala velox:*/sparksql/aggregates/DecimalSumAggregate.h velox:*/sparksql/aggregates/SumAggregate.cpp
+variant|VARIANT semi structured JSON extraction|variant_get try_variant_get parse_json nested path|spark:variantExpressions.scala
+adaptive|Adaptive query execution|aqe runtime query stage replanning|spark:AdaptiveSparkPlanExec.scala spark:QueryStageExec.scala
+broadcast|Broadcast hash join|replicate small table build side joining|spark:BroadcastHashJoinExec.scala gluten:backends-velox/*/HashJoinExecTransformer.scala
+shuffle|Shuffle exchange|redistribute repartition data partitions|spark:ShuffleExchangeExec.scala
+window|Window functions|ranking frame partition analytical row number|spark:WindowExec.scala gluten:*/WindowExecTransformer.scala velox:velox/exec/Window.cpp
+cache|Spark SQL table cache|persist unpersist cached datasets memory|spark:*/execution/CacheManager.scala
+state|Streaming state store|checkpoint stateful key value versioned|spark:StateStore.scala
+watermark|Event time watermark|late streaming data threshold|spark:EventTimeWatermarkExec.scala
+parquet-write|Parquet output writer|columnar file row group flush dictionary|spark:ParquetOutputWriter.scala velox:velox/dwio/parquet/writer/Writer.cpp
+merge|Delta merge into|upsert update insert matched rows|delta:MergeIntoCommand.scala
+vacuum|Delta vacuum|garbage collect cleanup expired obsolete files retention|delta:VacuumCommand.scala
+deletion-vector|Delta deletion vectors|soft deleted row bitmap tombstone|delta:DeletionVectorStore.scala gluten:DeltaDeletionVectorReader.cpp
+optimize|Delta optimize compaction|compact small files clustering z order|delta:OptimizeTableCommand.scala
+history|Delta time travel|historical table version timestamp as of|delta:TimeTravel.scala
+conflict|Delta transaction conflict detection|optimistic concurrency write isolation|delta:ConflictChecker.scala
+feed|Change data feed|cdc cdf incremental changes preimage postimage|delta:CDCReader.scala
+column-map|Delta column mapping|rename physical logical schema field ids|delta:DeltaColumnMapping.scala
+row-track|Delta row tracking|stable row identity unique identifiers|delta:RowTracking.scala
+checkpoint|Delta log checkpoints|transaction snapshot sidecar replay|delta:Checkpoints.scala
+substrait|Substrait to Velox translation|native plan conversion relational operators|gluten:SubstraitToVeloxPlan.cc gluten:VeloxPlanConverter.cc
+validation|Velox plan validation|supported native fallback compatibility|gluten:SubstraitToVeloxPlanValidator.cc
+scan|Native file source scan|gluten data source reading split partitions|gluten:FileSourceScanExecTransformer.scala
+pipeline|Whole stage native transformation|gluten fused operators execution|gluten:WholeStageTransformer.scala
+filter|Native filter pushdown|gluten velox predicate expression|gluten:backends-velox/*/FilterExecTransformer.scala
+spill|Velox disk spilling|memory pressure intermediate results storage|velox:velox/exec/Spiller.cpp
+sort|Velox order by|sort rows ascending descending|velox:velox/exec/OrderBy.cpp
+hash-agg|Hash aggregation|group by aggregate accumulator|spark:HashAggregateExec.scala gluten:backends-velox/*/HashAggregateExecTransformer.scala velox:velox/exec/HashAggregation.cpp
+native-cache|Velox async data cache|asynchronous cached pages memory eviction|velox:AsyncDataCache.cpp
+batch|Livy batch session|submit spark application job process|livy:BatchSession.scala livy:BatchSessionServlet.scala
+interactive|Livy interactive session|execute statements notebook repl|livy:InteractiveSession.scala livy:InteractiveSessionServlet.scala
+sessions|Livy session lifecycle|session timeout management cleanup|livy:SessionManager.scala
+permissions|Livy access management|authorization permissions users groups|livy:AccessManager.scala
+submit|Livy Spark process launch|spark submit command arguments|livy:SparkProcessBuilder.scala
+python-repl|Livy Python interpreter|pyspark repl notebook|livy:PythonInterpreter.scala
