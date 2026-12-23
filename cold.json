@@ -1,0 +1,46 @@
+{
+  "stages": [
+    {
+      "repo": "delta",
+      "extracted": 2879,
+      "deleted": 0,
+      "seconds": 3.677
+    },
+    {
+      "repo": "gluten",
+      "extracted": 7710,
+      "deleted": 0,
+      "seconds": 4.362
+    },
+    {
+      "repo": "livy",
+      "extracted": 307,
+      "deleted": 0,
+      "seconds": 0.305
+    },
+    {
+      "repo": "spark",
+      "extracted": 10830,
+      "deleted": 0,
+      "seconds": 12.607
+    },
+    {
+      "repo": "velox",
+      "extracted": 6053,
+      "deleted": 0,
+      "seconds": 9.273
+    }
+  ],
+  "totals": {
+    "files": 27779,
+    "symbols": 306681,
+    "owned": 202978
+  },
+  "issues": {
+    "": 26545,
+    "oversize_or_binary": 5,
+    "partial_parse": 1229
+  },
+  "bytes": 467468288,
+  "seconds": 30.935
+}
