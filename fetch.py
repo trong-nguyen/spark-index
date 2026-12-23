@@ -22,7 +22,7 @@ def head(project):
     return project.split("/")[-1], dict(url=url, branch=ref.split()[1], sha=rev.split()[0])
 
 
-def fetch(item):
+def fetch(item,depth=1):
     name, spec = item
     start = time.monotonic()
     path = CACHE / name
@@ -32,8 +32,8 @@ def fetch(item):
     if not git(*prefix, "rev-parse", "--is-bare-repository") == "true":
         raise ValueError(path)
     sha = spec["sha"]
-    if subprocess.run(["git", *prefix, "cat-file", "-e", sha], stderr=subprocess.DEVNULL).returncode:
-        git(*prefix, "fetch", "--quiet", "--depth=1", "--no-tags", spec["url"], sha)
+    if depth>1 or subprocess.run(["git", *prefix, "cat-file", "-e", sha], stderr=subprocess.DEVNULL).returncode:
+        git(*prefix, "fetch", "--quiet", f"--depth={depth}", "--no-tags", spec["url"], sha)
     git(*prefix, "update-ref", "refs/heads/pinned", sha)
     count = len(git(*prefix, "ls-tree", "-r", "--name-only", sha).splitlines())
     print(name, sha, count, "paths", round(time.monotonic()-start, 1), "s", flush=True)
@@ -42,9 +42,12 @@ def fetch(item):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--refresh", action="store_true")
+    p.add_argument("--history", action="store_true")
+    args = p.parse_args()
     CACHE.mkdir(exist_ok=True)
     with concurrent.futures.ThreadPoolExecutor(3) as pool:
-        if p.parse_args().refresh or not LOCK.exists():
+        if args.refresh or not LOCK.exists():
             pins = dict(pool.map(head, PROJECTS))
             LOCK.write_text(json.dumps(pins, indent=2, sort_keys=True)+"\n")
-        list(pool.map(fetch, json.loads(LOCK.read_text()).items()))
+        list(pool.map(lambda item: fetch(item,401 if args.history else 1), json.loads(LOCK.read_text()).items()))
+
