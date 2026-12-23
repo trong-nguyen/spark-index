@@ -1,0 +1,92 @@
+[
+  {
+    "repo": "spark",
+    "kind": "code",
+    "key": "decimal-sum",
+    "init_ms": 3602.3,
+    "warm_median_ms": 7.92,
+    "top": "sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/aggregate/Sum.scala",
+    "prior_only": false
+  },
+  {
+    "repo": "spark",
+    "kind": "test",
+    "key": "decimal-sum",
+    "init_ms": 3616.4,
+    "warm_median_ms": 7.51,
+    "top": "core/src/test/scala/org/apache/spark/partial/SumEvaluatorSuite.scala",
+    "prior_only": false
+  },
+  {
+    "repo": "delta",
+    "kind": "code",
+    "key": "deletion-vector",
+    "init_ms": 779.4,
+    "warm_median_ms": 8.03,
+    "top": "spark/src/main/scala/org/apache/spark/sql/delta/commands/DMLWithDeletionVectorsHelper.scala",
+    "prior_only": false
+  },
+  {
+    "repo": "delta",
+    "kind": "test",
+    "key": "deletion-vector",
+    "init_ms": 963.2,
+    "warm_median_ms": 7.5,
+    "top": "spark/src/test/scala/org/apache/spark/sql/delta/storage/dv/DeletionVectorStoreSuite.scala",
+    "prior_only": false
+  },
+  {
+    "repo": "gluten",
+    "kind": "code",
+    "key": "broadcast",
+    "init_ms": 834.1,
+    "warm_median_ms": 7.24,
+    "top": "cpp-ch/local-engine/Join/BroadcastJoinBuilder.h",
+    "prior_only": false
+  },
+  {
+    "repo": "gluten",
+    "kind": "test",
+    "key": "broadcast",
+    "init_ms": 1487.5,
+    "warm_median_ms": 13.02,
+    "top": "backends-velox/src/test/scala/org/apache/gluten/execution/VeloxHashJoinSuite.scala",
+    "prior_only": false
+  },
+  {
+    "repo": "velox",
+    "kind": "code",
+    "key": "spill",
+    "init_ms": 2047.9,
+    "warm_median_ms": 8.79,
+    "top": "velox/common/base/SpillConfig.h",
+    "prior_only": false
+  },
+  {
+    "repo": "velox",
+    "kind": "test",
+    "key": "spill",
+    "init_ms": 1939.0,
+    "warm_median_ms": 7.74,
+    "top": "velox/exec/tests/SpillerTest.cpp",
+    "prior_only": false
+  },
+  {
+    "repo": "livy",
+    "kind": "code",
+    "key": "interactive",
+    "init_ms": 75.9,
+    "warm_median_ms": 7.7,
+    "top": "server/src/main/scala/org/apache/livy/server/interactive/InteractiveSessionServlet.scala",
+    "prior_only": false
+  },
+  {
+    "repo": "livy",
+    "kind": "test",
+    "key": "interactive",
+    "init_ms": 46.0,
+    "warm_median_ms": 7.29,
+    "top": "server/src/test/scala/org/apache/livy/server/interactive/InteractiveSessionSpec.scala",
+    "prior_only": false
+  }
+]
