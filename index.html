@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spark Index · Local pilot</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#182840;font:15px/1.55 system-ui,sans-serif}
+main,header div{max-width:1000px;margin:auto;padding:0 24px}header{background:#142941;color:white;padding:17px 0}
+header div,.row,.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header div{justify-content:space-between}
+small,.note{color:#526576}header small{color:#b9d7dc;letter-spacing:.12em}h1{font-size:clamp(27px,5vw,40px);letter-spacing:-.04em;margin:38px 0 8px}
+input,select,button{font:inherit;padding:10px 13px;color:inherit;border-radius:7px;border:1px solid #c3ced7;background:white;max-width:100%}
+button{cursor:pointer;font-weight:550}button:hover{background:#e5f5f3}#q{min-width:0;flex:1 1 320px}#line{width:96px}
+#go{background:#006d65;color:white;border-color:#006d65}form{margin:24px 0 12px}
+.examples button,.actions button{padding:4px 10px;font-size:13px}article{background:white;border:1px solid #dae0e7;border-radius:11px;margin:12px 0;padding:18px 20px}
+a{color:#1255a0;text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}
+.top{font-size:13px;color:#45627e}strong{color:#006d65}h3{font-size:17px;margin:7px 0;overflow-wrap:anywhere}
+code,pre{white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:14px;background:#edf2f6}#status{margin:25px 0 8px;color:#485b73}
+footer{margin:28px 0 48px;border-top:1px solid #ccd8e1;padding-top:16px;font-size:13px}
+</style>
+<header><div><b>✳ &nbsp; Spark Index</b><small>LOCAL PILOT · READ ONLY</small></div></header>
+<main>
+<h1>Trace a feature through code</h1>
+<div class="note" id="inventory">Loading pinned repositories…</div>
+<form id="form" class="row">
+<select id="task" aria-label="Search mode"><option value="find">Feature → code</option><option value="code">Line → features</option><option value="rank">Rank source files</option><option value="tests">Suggest tests</option></select>
+<select id="repo" aria-label="Repository" hidden></select>
+<input id="q" aria-label="Feature or file" required maxlength="512" list="keys" value="sql:sum"><datalist id="keys"></datalist>
+<input type="number" id="line" aria-label="Source line" min="1" value="1" hidden><button id="go">Search</button></form>
+<div class="row examples" id="examples"></div><div id="status" role="status"></div><section id="out"></section>
+<footer class="note">Registrations are source evidence. Symbol and test suggestions require review. This pilot never runs upstream code or skips CI. Source links open the pinned public GitHub revision.</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), form=el('form'), q=el('q'), repo=el('repo'), task=el('task'), line=el('line'), out=el('out')
+function add(parent,tag,str,cls=''){const x=document.createElement(tag);x.textContent=str;x.className=cls;parent.append(x);return x}
+function action(parent,label,fn){let b=add(parent,'button',label);b.onclick=fn}
+function controls(){
+ const mode=task.value;repo.hidden=mode==='find';line.hidden=mode!=='code'
+ q.setAttribute('list',mode==='find'?'keys':'none')
+ q.placeholder=mode==='find'?'Feature ID or keywords':mode==='rank'?'Change title':'Repository-relative source path'
+}
+function jump(mode,text,r='spark',n=1){task.value=mode;repo.value=r;q.value=text;line.value=n;controls();run()}
+function card(h){
+ let a=add(out,'article',''),top=add(a,'div','','top')
+ add(top,'strong',h.repo.toUpperCase());add(top,'span',h.evidence)
+ if(h.issue)add(top,'span',h.issue)
+ if(h.prior_only)add(top,'span','History only')
+ const title=add(a,'h3',''),link=add(title,'a',h.path+' · L'+h.start+(h.end!==h.start?'–'+h.end:''))
+ link.href=h.link;link.target='_blank';link.rel='noreferrer'
+ if(h.symbol)add(a,'code',h.symbol)
+ if(h.source!==undefined){add(a,'pre',h.source);add(a,'p',h.scopes.map(s=>s.name+' (L'+s.start+'–'+s.end+')').join(' / ')||'No enclosing declaration')}
+ if(h.signals)add(a,'p','Ranking signals · '+Object.keys(h.signals).join(', '),'note')
+ let actions=add(a,'div','','row actions')
+ for(const k of new Set([...(h.features||[]),...(h.feature?[h.feature]:[])]))action(actions,k,()=>jump('find',k))
+ if(h.source===undefined)action(actions,'Inspect line',()=>jump('code',h.path,h.repo,h.start))
+ if(h.kind==='code')action(actions,'Suggest tests',()=>jump('tests',h.path,h.repo))
+}
+let seq=0
+async function run(){
+ const id=++seq,params=new URLSearchParams({q:q.value,repo:repo.value,task:task.value,line:line.value})
+ out.replaceChildren();el('status').textContent='Searching the local snapshot…'
+ try{
+ let data=await (await fetch('/search?'+params)).json()
+ if(id!==seq)return
+ if(data.error)throw Error(data.error)
+ if(Array.isArray(data)){el('status').textContent=data.length+' results';data.forEach(card)}
+ else{
+ el('status').textContent='Line evidence · '+data.registrations.length+' registry links'
+ card(data)
+ add(out,'p','Catalog spans here · '+(data.span_features.join(', ')||'none')+'   /   Text candidates · '+(data.candidates.join(', ')||'none'))
+ data.registrations.forEach(card)
+ }
+ }catch(e){el('status').textContent=e.message}
+}
+task.onchange=()=>{controls();q.value='';q.focus()}
+form.onsubmit=e=>{e.preventDefault();run()}
+for(const key of ['sql:sum','decimal-sum','deletion-vector','substrait','interactive'])action(el('examples'),key,()=>jump('find',key))
+fetch('/search?task=catalog').then(r=>r.json()).then(d=>{
+ d.repos.forEach(r=>add(repo,'option',r));repo.value='spark'
+ d.keys.forEach(k=>{add(el('keys'),'option','').value=k})
+ el('inventory').textContent=d.keys.length.toLocaleString()+' lookup keys · '+d.repos.join(' / ')
+ controls();run()
+})
+</script></html>
