@@ -1,0 +1,221 @@
+{
+  "snapshot_count": 30,
+  "inputs": 159747,
+  "distinct": 26748,
+  "reusable_fraction": 0.83256,
+  "parsed": 26748,
+  "seconds": 36.69,
+  "snapshots": [
+    {
+      "offset": 0,
+      "repo": "delta",
+      "sha": "3390ac7b398eb0b24044cffb31251e834ab36e98",
+      "inputs": 2879,
+      "parsed": 2878
+    },
+    {
+      "offset": 0,
+      "repo": "gluten",
+      "sha": "772da121c039483a74937e05a27c5c3c7ad12890",
+      "inputs": 7710,
+      "parsed": 4705
+    },
+    {
+      "offset": 0,
+      "repo": "livy",
+      "sha": "d59ebeccac1ef19942532b139b5f85d0d25a7518",
+      "inputs": 307,
+      "parsed": 305
+    },
+    {
+      "offset": 0,
+      "repo": "spark",
+      "sha": "c7d46bd9b089ffcbb705a7b32991823763e8b88f",
+      "inputs": 10830,
+      "parsed": 10489
+    },
+    {
+      "offset": 0,
+      "repo": "velox",
+      "sha": "48adf961e74fe3b88a5a2fd07e2ebf3864c11381",
+      "inputs": 6053,
+      "parsed": 6043
+    },
+    {
+      "offset": 25,
+      "repo": "delta",
+      "sha": "813d5e0feb857aa2f40960d18440ef54ed0cf34e",
+      "inputs": 2874,
+      "parsed": 76
+    },
+    {
+      "offset": 25,
+      "repo": "gluten",
+      "sha": "5200d5a7992482db070c50c76ca875c9dd6bbd9f",
+      "inputs": 7695,
+      "parsed": 97
+    },
+    {
+      "offset": 25,
+      "repo": "livy",
+      "sha": "501e8226cbb36d6ae00d00bb208e778c9328ff72",
+      "inputs": 294,
+      "parsed": 68
+    },
+    {
+      "offset": 25,
+      "repo": "spark",
+      "sha": "a1268d1ccfd624b4b0dcec3d181994435c367886",
+      "inputs": 10813,
+      "parsed": 146
+    },
+    {
+      "offset": 25,
+      "repo": "velox",
+      "sha": "27bfe7e59e392b6e440dbe200bf0309b3e98904e",
+      "inputs": 6048,
+      "parsed": 104
+    },
+    {
+      "offset": 50,
+      "repo": "delta",
+      "sha": "2fa24958ed0e6bba0a9fc6d42ed5459b6c23ba14",
+      "inputs": 2283,
+      "parsed": 61
+    },
+    {
+      "offset": 50,
+      "repo": "gluten",
+      "sha": "7f943169c4b4c8e48594b40b1527f54ab88f1d93",
+      "inputs": 6749,
+      "parsed": 68
+    },
+    {
+      "offset": 50,
+      "repo": "livy",
+      "sha": "147fc5e920ab8367c6b0a1bb62343f1e55ba25f1",
+      "inputs": 293,
+      "parsed": 63
+    },
+    {
+      "offset": 50,
+      "repo": "spark",
+      "sha": "03504aeb2f2aeea12254d0f16532366b602457ff",
+      "inputs": 10805,
+      "parsed": 155
+    },
+    {
+      "offset": 50,
+      "repo": "velox",
+      "sha": "b83229b918263278cd13e2c24b5df52a8e24f86d",
+      "inputs": 6038,
+      "parsed": 149
+    },
+    {
+      "offset": 75,
+      "repo": "delta",
+      "sha": "e8983b2ddbb5f84ac5ea4c4c6577c3250675899b",
+      "inputs": 2279,
+      "parsed": 73
+    },
+    {
+      "offset": 75,
+      "repo": "gluten",
+      "sha": "5cfbebf017c85475f47947607c2c902af839c385",
+      "inputs": 6695,
+      "parsed": 80
+    },
+    {
+      "offset": 75,
+      "repo": "livy",
+      "sha": "f580e71b5805c0b2ed2b93005fce9bc6396354e7",
+      "inputs": 298,
+      "parsed": 48
+    },
+    {
+      "offset": 75,
+      "repo": "spark",
+      "sha": "21a7480baccda8c10fce2059051286170835868d",
+      "inputs": 10800,
+      "parsed": 169
+    },
+    {
+      "offset": 75,
+      "repo": "velox",
+      "sha": "fac9ebe2e135d415fc9d6c426d69a1a0f74424a4",
+      "inputs": 6020,
+      "parsed": 99
+    },
+    {
+      "offset": 100,
+      "repo": "delta",
+      "sha": "da6249f191411d153a9fa137a06fa8ceef2c6551",
+      "inputs": 2276,
+      "parsed": 57
+    },
+    {
+      "offset": 100,
+      "repo": "gluten",
+      "sha": "a1b09bc2fee95ed979f5ea1b07428151fea75452",
+      "inputs": 6680,
+      "parsed": 65
+    },
+    {
+      "offset": 100,
+      "repo": "livy",
+      "sha": "12505dd88fac4c2b9da92a020205ffb72524a9c8",
+      "inputs": 290,
+      "parsed": 39
+    },
+    {
+      "offset": 100,
+      "repo": "spark",
+      "sha": "fa1f47aaa57ce1a7f2300a0e6c1ab289d9272f15",
+      "inputs": 10781,
+      "parsed": 150
+    },
+    {
+      "offset": 100,
+      "repo": "velox",
+      "sha": "b07d44b69326595aaed66908124494121b62dc7c",
+      "inputs": 5989,
+      "parsed": 169
+    },
+    {
+      "offset": 120,
+      "repo": "delta",
+      "sha": "323bbd716cbeb98cbd706f8f235cb8da5aaeb453",
+      "inputs": 2273,
+      "parsed": 69
+    },
+    {
+      "offset": 120,
+      "repo": "gluten",
+      "sha": "54685e6cb1b15454c78d81e447366835bca04ae2",
+      "inputs": 6675,
+      "parsed": 63
+    },
+    {
+      "offset": 120,
+      "repo": "livy",
+      "sha": "8c6f60b74633f25c211ca248ba290de65aee89f9",
+      "inputs": 290,
+      "parsed": 27
+    },
+    {
+      "offset": 120,
+      "repo": "spark",
+      "sha": "3f9b3fc4e2567a1c23c7b38ef1ac3b8de3b657c9",
+      "inputs": 10751,
+      "parsed": 126
+    },
+    {
+      "offset": 120,
+      "repo": "velox",
+      "sha": "5d42b46ae185439a0110ca7005d55c9c0614d28d",
+      "inputs": 5979,
+      "parsed": 107
+    }
+  ],
+  "cached_seconds": 5.89
+}
