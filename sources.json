@@ -1,0 +1,27 @@
+{
+  "delta": {
+    "branch": "refs/heads/master",
+    "sha": "3390ac7b398eb0b24044cffb31251e834ab36e98",
+    "url": "https://github.com/delta-io/delta.git"
+  },
+  "gluten": {
+    "branch": "refs/heads/main",
+    "sha": "772da121c039483a74937e05a27c5c3c7ad12890",
+    "url": "https://github.com/apache/gluten.git"
+  },
+  "livy": {
+    "branch": "refs/heads/master",
+    "sha": "d59ebeccac1ef19942532b139b5f85d0d25a7518",
+    "url": "https://github.com/apache/livy.git"
+  },
+  "spark": {
+    "branch": "refs/heads/master",
+    "sha": "c7d46bd9b089ffcbb705a7b32991823763e8b88f",
+    "url": "https://github.com/apache/spark.git"
+  },
+  "velox": {
+    "branch": "refs/heads/main",
+    "sha": "48adf961e74fe3b88a5a2fd07e2ebf3864c11381",
+    "url": "https://github.com/facebookincubator/velox.git"
+  }
+}
