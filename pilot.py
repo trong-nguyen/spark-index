@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import time
 from learn import score
+from intent import Intent,HDB
 from ranking import Retriever, np, HISTORY
 from registry import Registry
 from search import Search,tokens
@@ -17,6 +18,7 @@ class Pilot:
     def __init__(self):
         self.search=Search()
         self.registry=Registry(self.search)
+        self.intent=Intent(self.search) if HDB.exists() else None
         self.models={}
         self.retrievers={}
         self.history=json.loads(HISTORY.read_text())
@@ -85,6 +87,7 @@ class Pilot:
 
     def reverse(self,repo,path,n):
         result=self.search.code(repo,path,n)
+        result["history"]=self.intent.reverse(repo,path,n) if self.intent else []
         result["registrations"]=self.registry.reverse(repo,path,n)
         return result
 

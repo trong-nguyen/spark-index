@@ -34,6 +34,10 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("Enter a query of 1-512 characters")
             elif task=="find":
                 result=app.lookup(q)
+            elif task=="history":
+                if not app.intent:
+                    raise ValueError("History is unavailable. Run intent.py")
+                result=app.intent.find(q)
             elif task=="code":
                 result=app.reverse(repo,q,int(params["line"]))
             elif task=="tests":

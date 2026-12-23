@@ -20,7 +20,7 @@ footer{margin:28px 0 48px;border-top:1px solid #ccd8e1;padding-top:16px;font-siz
 <h1>Trace a feature through code</h1>
 <div class="note" id="inventory">Loading pinned repositories…</div>
 <form id="form" class="row">
-<select id="task" aria-label="Search mode"><option value="find">Feature → code</option><option value="code">Line → features</option><option value="rank">Rank source files</option><option value="tests">Suggest tests</option></select>
+<select id="task" aria-label="Search mode"><option value="find">Feature → code</option><option value="code">Line → features</option><option value="history">Change &rarr; lines</option><option value="rank">Rank source files</option><option value="tests">Suggest tests</option></select>
 <select id="repo" aria-label="Repository" hidden></select>
 <input id="q" aria-label="Feature or file" required maxlength="512" list="keys" value="sql:sum"><datalist id="keys"></datalist>
 <input type="number" id="line" aria-label="Source line" min="1" value="1" hidden><button id="go">Search</button></form>
@@ -32,9 +32,9 @@ const el=id=>document.getElementById(id), form=el('form'), q=el('q'), repo=el('r
 function add(parent,tag,str,cls=''){const x=document.createElement(tag);x.textContent=str;x.className=cls;parent.append(x);return x}
 function action(parent,label,fn){let b=add(parent,'button',label);b.onclick=fn}
 function controls(){
- const mode=task.value;repo.hidden=mode==='find';line.hidden=mode!=='code'
+ const mode=task.value;repo.hidden=['find','history'].includes(mode);line.hidden=mode!=='code'
  q.setAttribute('list',mode==='find'?'keys':'none')
- q.placeholder=mode==='find'?'Feature ID or keywords':mode==='rank'?'Change title':'Repository-relative source path'
+ q.placeholder=mode==='find'?'Feature ID or keywords':mode==='history'?'Issue ID or change title':mode==='rank'?'Change title':'Repository-relative source path'
 }
 function jump(mode,text,r='spark',n=1){task.value=mode;repo.value=r;q.value=text;line.value=n;controls();run()}
 function card(h){
@@ -44,6 +44,9 @@ function card(h){
  if(h.prior_only)add(top,'span','History only')
  const title=add(a,'h3',''),link=add(title,'a',h.path+' · L'+h.start+(h.end!==h.start?'–'+h.end:''))
  link.href=h.link;link.target='_blank';link.rel='noreferrer'
+ if(h.change){
+ const rev=add(a,'a',h.change.slice(0,9)+' - '+h.title);rev.href=h.commit;rev.target='_blank';rev.rel='noreferrer'
+ }
  if(h.symbol)add(a,'code',h.symbol)
  if(h.source!==undefined){add(a,'pre',h.source);add(a,'p',h.scopes.map(s=>s.name+' (L'+s.start+'–'+s.end+')').join(' / ')||'No enclosing declaration')}
  if(h.signals)add(a,'p','Ranking signals · '+Object.keys(h.signals).join(', '),'note')
@@ -66,12 +69,14 @@ async function run(){
  card(data)
  add(out,'p','Catalog spans here · '+(data.span_features.join(', ')||'none')+'   /   Text candidates · '+(data.candidates.join(', ')||'none'))
  data.registrations.forEach(card)
+ data.history.forEach(card)
  }
  }catch(e){el('status').textContent=e.message}
 }
 task.onchange=()=>{controls();q.value='';q.focus()}
 form.onsubmit=e=>{e.preventDefault();run()}
 for(const key of ['sql:sum','decimal-sum','deletion-vector','substrait','interactive'])action(el('examples'),key,()=>jump('find',key))
+action(el('examples'),'SPARK-62664',()=>jump('history','SPARK-62664'))
 fetch('/search?task=catalog').then(r=>r.json()).then(d=>{
  d.repos.forEach(r=>add(repo,'option',r));repo.value='spark'
  d.keys.forEach(k=>{add(el('keys'),'option','').value=k})

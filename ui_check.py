@@ -32,6 +32,11 @@ try:
         page.fill("#q","decimal overflow")
         page.click("#go")
         expect(page.locator("article")).to_have_count(5,timeout=30000)
+        page.locator("#examples").get_by_text("SPARK-62664").click()
+        expect(page.locator("article")).to_have_count(4)
+        page.locator("article").first.get_by_text("Inspect line").click()
+        expect(page.locator("pre")).to_have_count(1)
+        expect(page.locator("article").last).to_contain_text("c7d46bd9")
         assert not errors,errors
         print("PASS: forward 6, reverse registerSum, ranked tests 5, curated 4, ranked source 5, no mobile overflow")
         browser.close()

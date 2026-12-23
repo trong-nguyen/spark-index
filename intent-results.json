@@ -1,0 +1,33 @@
+{
+  "delta": {
+    "files_checked": 1191,
+    "spans": 7333,
+    "lines": 149504,
+    "changes": 380
+  },
+  "gluten": {
+    "files_checked": 2789,
+    "spans": 7612,
+    "lines": 280739,
+    "changes": 335
+  },
+  "livy": {
+    "files_checked": 302,
+    "spans": 4478,
+    "lines": 27501,
+    "changes": 271
+  },
+  "spark": {
+    "files_checked": 1533,
+    "spans": 11233,
+    "lines": 174069,
+    "changes": 387
+  },
+  "velox": {
+    "files_checked": 1487,
+    "spans": 14046,
+    "lines": 158631,
+    "changes": 378
+  },
+  "seconds": 182.81
+}
