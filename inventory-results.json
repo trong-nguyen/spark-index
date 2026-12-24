@@ -1,0 +1,62 @@
+{
+  "delta": {
+    "updates": 120,
+    "delta_paths": 1035,
+    "full_paths": 290837,
+    "full_median_ms": 151.731,
+    "full_p95_ms": 277.859,
+    "delta_median_ms": 117.053,
+    "delta_p95_ms": 177.846,
+    "faster": 106
+  },
+  "gluten": {
+    "updates": 120,
+    "delta_paths": 3212,
+    "full_paths": 850284,
+    "full_median_ms": 218.843,
+    "full_p95_ms": 391.823,
+    "delta_median_ms": 98.584,
+    "delta_p95_ms": 134.917,
+    "faster": 120
+  },
+  "livy": {
+    "updates": 120,
+    "delta_paths": 387,
+    "full_paths": 35384,
+    "full_median_ms": 105.59,
+    "full_p95_ms": 146.267,
+    "delta_median_ms": 100.114,
+    "delta_p95_ms": 133.443,
+    "faster": 82
+  },
+  "spark": {
+    "updates": 120,
+    "delta_paths": 939,
+    "full_paths": 1296335,
+    "full_median_ms": 310.024,
+    "full_p95_ms": 412.358,
+    "delta_median_ms": 85.997,
+    "delta_p95_ms": 130.118,
+    "faster": 120
+  },
+  "velox": {
+    "updates": 120,
+    "delta_paths": 806,
+    "full_paths": 722895,
+    "full_median_ms": 239.439,
+    "full_p95_ms": 312.74,
+    "delta_median_ms": 93.41,
+    "delta_p95_ms": 166.917,
+    "faster": 107
+  },
+  "overall": {
+    "updates": 600,
+    "delta_paths": 6379,
+    "full_paths": 3195735,
+    "full_median_ms": 205.545,
+    "full_p95_ms": 373.169,
+    "delta_median_ms": 97.703,
+    "delta_p95_ms": 156.332,
+    "faster": 535
+  }
+}
