@@ -82,3 +82,7 @@ Use a fresh label for each flight. The reuse benchmark measures a separate synta
 - [Full ranking comparison](ranking-results.json) and [Google YDF experiment](learned.json). See [evaluation protocol](EVALUATION.md) before interpreting hit rates.
 
 Use this pilot to gather reviewer feedback and discover missing mappings. Keep normal CI enabled.
+
+## Historical review examples
+
+The two review buttons show saved public commits from the measured walk. The regex change recovered an edited test. The Parquet writer change missed ParquetIOSuite.scala in the first five suggestions. Open each link to inspect the source at the historical revision. These are fixed illustrations and remain tied to their original SHAs on refresh. Run examples.py only to recreate them from the original walk journal.

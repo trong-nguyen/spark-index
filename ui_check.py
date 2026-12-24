@@ -37,6 +37,11 @@ try:
         page.locator("article").first.get_by_text("Inspect line").click()
         expect(page.locator("pre")).to_have_count(1)
         expect(page.locator("article").last).to_contain_text("c7d46bd9")
+        page.get_by_text("Parquet miss",exact=False).click()
+        expect(page.locator("#out")).to_contain_text("ParquetIOSuite.scala")
+        expect(page.locator("#out")).to_contain_text("Miss:")
+        page.get_by_text("Regex hit",exact=False).click()
+        expect(page.locator("#out")).to_contain_text("UTF8StringSuite.java")
         assert not errors,errors
         print("PASS: forward 6, reverse registerSum, ranked tests 5, curated 4, ranked source 5, no mobile overflow")
         browser.close()

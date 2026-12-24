@@ -18,6 +18,9 @@ class Handler(BaseHTTPRequestHandler):
         if parsed.path=="/":
             self.reply("text/html",Path("index.html").read_bytes())
             return
+        if parsed.path=="/examples":
+            self.reply("application/json",Path("examples.json").read_bytes())
+            return
         if parsed.path!="/search":
             self.send_error(404)
             return

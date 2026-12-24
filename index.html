@@ -24,7 +24,7 @@ footer{margin:28px 0 48px;border-top:1px solid #ccd8e1;padding-top:16px;font-siz
 <select id="repo" aria-label="Repository" hidden></select>
 <input id="q" aria-label="Feature or file" required maxlength="512" list="keys" value="sql:sum"><datalist id="keys"></datalist>
 <input type="number" id="line" aria-label="Source line" min="1" value="1" hidden><button id="go">Search</button></form>
-<div class="row examples" id="examples"></div><div id="status" role="status"></div><section id="out"></section>
+<div class="row examples" id="examples"></div><div id="demos" class="row examples" style="margin-top:10px">Review examples</div><div id="status" role="status"></div><section id="out"></section>
 <footer class="note">Registrations are source evidence. Symbol and test suggestions require review. This pilot never runs upstream code or skips CI. Source links open the pinned public GitHub revision.</footer>
 </main>
 <script>
@@ -77,6 +77,46 @@ task.onchange=()=>{controls();q.value='';q.focus()}
 form.onsubmit=e=>{e.preventDefault();run()}
 for(const key of ['sql:sum','decimal-sum','deletion-vector','substrait','interactive'])action(el('examples'),key,()=>jump('find',key))
 action(el('examples'),'SPARK-62664',()=>jump('history','SPARK-62664'))
+function showReview(v){
+ ++seq
+ out.replaceChildren()
+ el('status').textContent='Historical review / '+v.repo+' / '+v.head.slice(0,8)
+ const a=add(out,'article','')
+ const title=add(a,'a',v.title);title.href=v.url+'/commit/'+v.head;title.target='_blank';title.rel='noreferrer'
+ add(a,'p',v.changed_count+' changed paths, '+v.unmapped.length+' unmapped non-test paths')
+ add(a,'strong','Feature evidence')
+ for(const hit of v.links){
+ const line=add(a,'p','')
+ const target=add(line,'a',hit.side+' / '+hit.feature+' / '+hit.path.split('/').pop()+':'+hit.start)
+ target.href=hit.link;target.target='_blank';target.rel='noreferrer'
+ }
+ const related=Object.values(v.related).flat()
+ if(related.length){
+ add(a,'strong','Related in other repositories (candidates only)')
+ for(const h of related){
+ let target=add(add(a,'p',''),'a',h.repo+' / '+h.path.split('/').pop()+' / L'+h.start)
+ target.href=h.link;target.target='_blank';target.rel='noreferrer'
+ }}
+ if(v.unmapped.length){
+ const detail=add(a,'details','');add(detail,'summary','Unmapped paths')
+ add(detail,'pre',v.unmapped.join('\n'))
+ }
+ const tests=add(out,'article','')
+ add(tests,'strong',v.test.boosted_hit?'At least one edited test in the top five':'Miss: no edited test in the top five')
+ add(tests,'p','Predicted using the previous revision. An edit match does not show whether a test caught a failure.')
+ for(const [index,path] of v.test.boosted.entries()){
+ const entry=add(tests,'p',(index+1)+'. ')
+ const link=add(entry,'a',path.split('/').pop());link.href=v.url+'/blob/'+v.base+'/'+path;link.target='_blank';link.rel='noreferrer'
+ if(v.test.targets.includes(path))add(entry,'strong',' (edited)')
+ }
+ add(tests,'p','Eligible edited tests')
+ add(tests,'pre',v.test.targets.join('\n'))
+}
+fetch('/examples').then(r=>r.json()).then(data=>{
+ for(const [sha,ex] of Object.entries(data)){
+ action(el('demos'),(ex.test.boosted_hit?'Regex hit':'Parquet miss')+' / '+sha,()=>showReview(ex))
+ }
+})
 fetch('/search?task=catalog').then(r=>r.json()).then(d=>{
  d.repos.forEach(r=>add(repo,'option',r));repo.value='spark'
  d.keys.forEach(k=>{add(el('keys'),'option','').value=k})

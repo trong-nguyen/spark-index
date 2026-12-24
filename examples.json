@@ -1,0 +1,326 @@
+{
+  "94197cf9": {
+    "title": "[SPARK-62938][SQL] Keep invalid UTF-8 bytes outside the matches in regexp_replace",
+    "repo": "spark",
+    "base": "e426c0fcdb3ee064bf5ec60a86f0e440604a3063",
+    "head": "94197cf9c4a9737d2cc910071fd1497dcf380300",
+    "url": "https://github.com/apache/spark",
+    "changed_count": 17,
+    "unmapped": [
+      "common/unsafe/src/main/java/org/apache/spark/sql/catalyst/util/CollationAwareUTF8String.java",
+      "common/unsafe/src/main/java/org/apache/spark/unsafe/types/UTF8String.java",
+      "docs/sql-migration-guide.md",
+      "sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/aggregate/PivotFirst.scala",
+      "sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/maskExpressions.scala",
+      "sql/connect/common/src/test/resources/query-tests/explain-results/crosstab.explain",
+      "sql/core/src/main/scala/org/apache/spark/sql/classic/Dataset.scala",
+      "sql/core/src/main/scala/org/apache/spark/sql/classic/RelationalGroupedDataset.scala",
+      "sql/core/src/main/scala/org/apache/spark/sql/execution/stat/StatFunctions.scala"
+    ],
+    "features": [
+      "sql:regexp_extract",
+      "sql:regexp_extract_all",
+      "sql:regexp_replace"
+    ],
+    "links": [
+      {
+        "feature": "sql:regexp_replace",
+        "repo": "spark",
+        "path": "sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/regexpExpressions.scala",
+        "start": 882,
+        "end": 1021,
+        "link": "https://github.com/apache/spark/blob/e426c0fcdb3ee064bf5ec60a86f0e440604a3063/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/regexpExpressions.scala#L882-L1021",
+        "evidence": "symbol candidate",
+        "side": "before"
+      },
+      {
+        "feature": "sql:regexp_extract",
+        "repo": "spark",
+        "path": "sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/regexpExpressions.scala",
+        "start": 1106,
+        "end": 1175,
+        "link": "https://github.com/apache/spark/blob/e426c0fcdb3ee064bf5ec60a86f0e440604a3063/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/regexpExpressions.scala#L1106-L1175",
+        "evidence": "symbol candidate",
+        "side": "before"
+      },
+      {
+        "feature": "sql:regexp_extract_all",
+        "repo": "spark",
+        "path": "sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/regexpExpressions.scala",
+        "start": 1183,
+        "end": 1254,
+        "link": "https://github.com/apache/spark/blob/e426c0fcdb3ee064bf5ec60a86f0e440604a3063/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/regexpExpressions.scala#L1183-L1254",
+        "evidence": "symbol candidate",
+        "side": "before"
+      },
+      {
+        "feature": "sql:regexp_replace",
+        "repo": "spark",
+        "path": "sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/regexpExpressions.scala",
+        "start": 884,
+        "end": 1023,
+        "link": "https://github.com/apache/spark/blob/94197cf9c4a9737d2cc910071fd1497dcf380300/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/regexpExpressions.scala#L884-L1023",
+        "evidence": "symbol candidate",
+        "side": "after"
+      },
+      {
+        "feature": "sql:regexp_extract",
+        "repo": "spark",
+        "path": "sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/regexpExpressions.scala",
+        "start": 1156,
+        "end": 1228,
+        "link": "https://github.com/apache/spark/blob/94197cf9c4a9737d2cc910071fd1497dcf380300/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/regexpExpressions.scala#L1156-L1228",
+        "evidence": "symbol candidate",
+        "side": "after"
+      },
+      {
+        "feature": "sql:regexp_extract_all",
+        "repo": "spark",
+        "path": "sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/regexpExpressions.scala",
+        "start": 1236,
+        "end": 1308,
+        "link": "https://github.com/apache/spark/blob/94197cf9c4a9737d2cc910071fd1497dcf380300/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/regexpExpressions.scala#L1236-L1308",
+        "evidence": "symbol candidate",
+        "side": "after"
+      }
+    ],
+    "related": {
+      "sql:regexp_extract": [
+        {
+          "repo": "gluten",
+          "path": "gluten-substrait/src/main/scala/org/apache/gluten/expression/ExpressionMappings.scala",
+          "start": 50,
+          "end": 50,
+          "link": "https://github.com/apache/gluten/blob/ce8767f1f29f76c57d84a65c3799aaca8505c665/gluten-substrait/src/main/scala/org/apache/gluten/expression/ExpressionMappings.scala#L50-L50",
+          "kind": "code",
+          "issue": "",
+          "evidence": "registration",
+          "features": [],
+          "feature": "sql:regexp_extract",
+          "symbol": "RegExpExtract"
+        },
+        {
+          "repo": "gluten",
+          "path": "shims/common/src/main/scala/org/apache/gluten/expression/ExpressionNames.scala",
+          "start": 77,
+          "end": 77,
+          "link": "https://github.com/apache/gluten/blob/ce8767f1f29f76c57d84a65c3799aaca8505c665/shims/common/src/main/scala/org/apache/gluten/expression/ExpressionNames.scala#L77-L77",
+          "kind": "code",
+          "issue": "",
+          "evidence": "constant",
+          "features": [],
+          "feature": "sql:regexp_extract",
+          "symbol": "REGEXP_EXTRACT"
+        },
+        {
+          "repo": "velox",
+          "path": "velox/functions/sparksql/registration/RegisterRegexp.cpp",
+          "start": 24,
+          "end": 24,
+          "link": "https://github.com/facebookincubator/velox/blob/e400361125b3b35d124d41c328ec745ef4b27c63/velox/functions/sparksql/registration/RegisterRegexp.cpp#L24-L24",
+          "kind": "code",
+          "issue": "",
+          "evidence": "native name candidate",
+          "features": [],
+          "feature": "sql:regexp_extract",
+          "symbol": ""
+        }
+      ],
+      "sql:regexp_extract_all": [
+        {
+          "repo": "gluten",
+          "path": "gluten-substrait/src/main/scala/org/apache/gluten/expression/ExpressionMappings.scala",
+          "start": 51,
+          "end": 51,
+          "link": "https://github.com/apache/gluten/blob/ce8767f1f29f76c57d84a65c3799aaca8505c665/gluten-substrait/src/main/scala/org/apache/gluten/expression/ExpressionMappings.scala#L51-L51",
+          "kind": "code",
+          "issue": "",
+          "evidence": "registration",
+          "features": [],
+          "feature": "sql:regexp_extract_all",
+          "symbol": "RegExpExtractAll"
+        },
+        {
+          "repo": "gluten",
+          "path": "shims/common/src/main/scala/org/apache/gluten/expression/ExpressionNames.scala",
+          "start": 78,
+          "end": 78,
+          "link": "https://github.com/apache/gluten/blob/ce8767f1f29f76c57d84a65c3799aaca8505c665/shims/common/src/main/scala/org/apache/gluten/expression/ExpressionNames.scala#L78-L78",
+          "kind": "code",
+          "issue": "",
+          "evidence": "constant",
+          "features": [],
+          "feature": "sql:regexp_extract_all",
+          "symbol": "REGEXP_EXTRACT_ALL"
+        },
+        {
+          "repo": "velox",
+          "path": "velox/functions/sparksql/registration/RegisterRegexp.cpp",
+          "start": 26,
+          "end": 26,
+          "link": "https://github.com/facebookincubator/velox/blob/e400361125b3b35d124d41c328ec745ef4b27c63/velox/functions/sparksql/registration/RegisterRegexp.cpp#L26-L26",
+          "kind": "code",
+          "issue": "",
+          "evidence": "native name candidate",
+          "features": [],
+          "feature": "sql:regexp_extract_all",
+          "symbol": ""
+        }
+      ],
+      "sql:regexp_replace": [
+        {
+          "repo": "gluten",
+          "path": "gluten-substrait/src/main/scala/org/apache/gluten/expression/ExpressionMappings.scala",
+          "start": 49,
+          "end": 49,
+          "link": "https://github.com/apache/gluten/blob/ce8767f1f29f76c57d84a65c3799aaca8505c665/gluten-substrait/src/main/scala/org/apache/gluten/expression/ExpressionMappings.scala#L49-L49",
+          "kind": "code",
+          "issue": "",
+          "evidence": "registration",
+          "features": [],
+          "feature": "sql:regexp_replace",
+          "symbol": "RegExpReplace"
+        },
+        {
+          "repo": "gluten",
+          "path": "shims/common/src/main/scala/org/apache/gluten/expression/ExpressionNames.scala",
+          "start": 76,
+          "end": 76,
+          "link": "https://github.com/apache/gluten/blob/ce8767f1f29f76c57d84a65c3799aaca8505c665/shims/common/src/main/scala/org/apache/gluten/expression/ExpressionNames.scala#L76-L76",
+          "kind": "code",
+          "issue": "",
+          "evidence": "constant",
+          "features": [],
+          "feature": "sql:regexp_replace",
+          "symbol": "REGEXP_REPLACE"
+        },
+        {
+          "repo": "velox",
+          "path": "velox/functions/sparksql/RegexFunctions.cpp",
+          "start": 252,
+          "end": 252,
+          "link": "https://github.com/facebookincubator/velox/blob/e400361125b3b35d124d41c328ec745ef4b27c63/velox/functions/sparksql/RegexFunctions.cpp#L252-L252",
+          "kind": "code",
+          "issue": "partial_parse",
+          "evidence": "native name candidate",
+          "features": [],
+          "feature": "sql:regexp_replace",
+          "symbol": ""
+        },
+        {
+          "repo": "velox",
+          "path": "velox/functions/sparksql/RegexFunctions.cpp",
+          "start": 259,
+          "end": 259,
+          "link": "https://github.com/facebookincubator/velox/blob/e400361125b3b35d124d41c328ec745ef4b27c63/velox/functions/sparksql/RegexFunctions.cpp#L259-L259",
+          "kind": "code",
+          "issue": "partial_parse",
+          "evidence": "native name candidate",
+          "features": [],
+          "feature": "sql:regexp_replace",
+          "symbol": ""
+        }
+      ]
+    },
+    "test": {
+      "targets": [
+        "common/unsafe/src/test/java/org/apache/spark/unsafe/types/UTF8StringSuite.java",
+        "sql/catalyst/src/test/scala/org/apache/spark/sql/catalyst/expressions/ComplexTypeSuite.scala",
+        "sql/catalyst/src/test/scala/org/apache/spark/sql/catalyst/expressions/RegexpExpressionsSuite.scala",
+        "sql/catalyst/src/test/scala/org/apache/spark/sql/catalyst/expressions/StringExpressionsSuite.scala",
+        "sql/core/src/test/scala/org/apache/spark/sql/DataFramePivotSuite.scala",
+        "sql/core/src/test/scala/org/apache/spark/sql/DataFrameStatSuite.scala",
+        "sql/core/src/test/scala/org/apache/spark/sql/StringFunctionsSuite.scala"
+      ],
+      "fusion": [
+        "sql/catalyst/src/test/scala/org/apache/spark/sql/catalyst/expressions/CollationRegexpExpressionsSuite.scala",
+        "common/unsafe/src/test/java/org/apache/spark/unsafe/types/UTF8StringSuite.java",
+        "sql/catalyst/src/test/scala/org/apache/spark/sql/catalyst/expressions/StringExpressionsSuite.scala",
+        "sql/catalyst/src/test/scala/org/apache/spark/sql/catalyst/expressions/RegexpExpressionsSuite.scala",
+        "sql/core/src/test/resources/sql-tests/inputs/nonansi/string-functions.sql"
+      ],
+      "fusion_hit": true,
+      "boosted": [
+        "sql/catalyst/src/test/scala/org/apache/spark/sql/catalyst/expressions/CollationRegexpExpressionsSuite.scala",
+        "common/unsafe/src/test/java/org/apache/spark/unsafe/types/UTF8StringSuite.java",
+        "sql/catalyst/src/test/scala/org/apache/spark/sql/catalyst/expressions/StringExpressionsSuite.scala",
+        "sql/core/src/test/scala/org/apache/spark/sql/StringFunctionsSuite.scala",
+        "sql/core/src/test/scala/org/apache/spark/sql/collation/CollationSQLFunctionsSuite.scala"
+      ],
+      "boosted_hit": true
+    }
+  },
+  "1c8a47a7": {
+    "title": "[SPARK-62917][SQL] Fix leaking the output stream when a Parquet write task fails",
+    "repo": "spark",
+    "base": "bc45e7e4d01778ee7cc2a7cc7bd46597640110ab",
+    "head": "1c8a47a7bb61727669ba0e204e5c1bb5da10b7df",
+    "url": "https://github.com/apache/spark",
+    "changed_count": 2,
+    "unmapped": [],
+    "features": [
+      "parquet-write"
+    ],
+    "links": [
+      {
+        "feature": "parquet-write",
+        "repo": "spark",
+        "path": "sql/core/src/main/scala/org/apache/spark/sql/execution/datasources/parquet/ParquetOutputWriter.scala",
+        "start": 28,
+        "end": 42,
+        "link": "https://github.com/apache/spark/blob/bc45e7e4d01778ee7cc2a7cc7bd46597640110ab/sql/core/src/main/scala/org/apache/spark/sql/execution/datasources/parquet/ParquetOutputWriter.scala#L28-L42",
+        "evidence": "catalog declaration",
+        "side": "before"
+      },
+      {
+        "feature": "parquet-write",
+        "repo": "spark",
+        "path": "sql/core/src/main/scala/org/apache/spark/sql/execution/datasources/parquet/ParquetOutputWriter.scala",
+        "start": 55,
+        "end": 96,
+        "link": "https://github.com/apache/spark/blob/1c8a47a7bb61727669ba0e204e5c1bb5da10b7df/sql/core/src/main/scala/org/apache/spark/sql/execution/datasources/parquet/ParquetOutputWriter.scala#L55-L96",
+        "evidence": "catalog declaration",
+        "side": "after"
+      }
+    ],
+    "related": {
+      "parquet-write": [
+        {
+          "repo": "velox",
+          "path": "velox/dwio/parquet/writer/Writer.cpp",
+          "start": 539,
+          "end": 618,
+          "link": "https://github.com/facebookincubator/velox/blob/7f089b081b3eb4dbf9c5ea6033a658ee943d8f22/velox/dwio/parquet/writer/Writer.cpp#L539-L618",
+          "kind": "code",
+          "issue": "partial_parse",
+          "evidence": "catalog declaration",
+          "features": [
+            "parquet-write"
+          ],
+          "symbol": "Writer::write"
+        }
+      ]
+    },
+    "test": {
+      "targets": [
+        "sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/parquet/ParquetIOSuite.scala"
+      ],
+      "fusion": [
+        "sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/parquet/ParquetTest.scala",
+        "core/src/test/scala/org/apache/spark/shuffle/sort/io/LocalDiskShuffleMapOutputWriterSuite.scala",
+        "sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/parquet/ParquetAvroCompatibilitySuite.scala",
+        "sql/hive/src/test/java/org/apache/spark/sql/hive/StaticInitOutputFormat.java",
+        "sql/catalyst/src/test/java/org/apache/spark/sql/streaming/JavaOutputModeSuite.java"
+      ],
+      "fusion_hit": false,
+      "boosted": [
+        "sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/parquet/ParquetTest.scala",
+        "core/src/test/scala/org/apache/spark/shuffle/sort/io/LocalDiskShuffleMapOutputWriterSuite.scala",
+        "sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/parquet/ParquetCompatibilityTest.scala",
+        "sql/core/src/test/scala/org/apache/spark/sql/execution/python/PythonArrowOutputSuite.scala",
+        "sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/parquet/ParquetQuerySuite.scala"
+      ],
+      "boosted_hit": false
+    }
+  }
+}
