@@ -96,3 +96,7 @@ Use this pilot to gather reviewer feedback and discover missing mappings. Keep n
 ## Historical review examples
 
 The two review buttons show saved public commits from the measured walk. The regex change recovered an edited test. The Parquet writer change missed ParquetIOSuite.scala in the first five suggestions. Open each link to inspect the source at the historical revision. These are fixed illustrations and remain tied to their original SHAs on refresh. Run examples.py only to recreate them from the original walk journal.
+
+## Improving the next version
+
+[Review queue](REVIEW-QUEUE.md) lists the five most frequently unmapped code paths per project from the original public replay. Recreate it from .cache/walk with gaps.py. These paths are development leads. Measure improvements on new sealed cases.
