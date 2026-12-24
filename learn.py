@@ -70,7 +70,7 @@ def train(kind,google):
         counts=Counter()
         by_repo={}
         offset=0
-        for _,repo,sha,features,y,n in test:
+        for _,repo,sha,features,y,n,_ in test:
             shortlist=values[offset:offset+len(y)]
             offset+=len(y)
             chosen=y[np.lexsort((features[:,-1],-shortlist))]

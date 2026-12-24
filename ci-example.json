@@ -1,0 +1,11 @@
+[
+  {"repo":"synthetic","change":"one","complete":true,"mandatory":["smoke"],
+   "targets":{"smoke":{"outcome":"pass","cpu_s":1},"aggregate":{"outcome":"regression","cpu_s":6,"critical":true},"io":{"outcome":"pass","cpu_s":3}},
+   "baseline":["smoke","io","aggregate"],"candidate":["smoke","aggregate","io"]},
+  {"repo":"synthetic","change":"two","complete":true,"mandatory":["smoke"],
+   "targets":{"smoke":{"outcome":"pass","cpu_s":1},"aggregate":{"outcome":"regression","cpu_s":6},"io":{"outcome":"regression","cpu_s":3}},
+   "baseline":["smoke","io","aggregate"],"candidate":["smoke","aggregate","io"]},
+  {"repo":"synthetic","change":"three","complete":true,"mandatory":["smoke"],
+   "targets":{"smoke":{"outcome":"pass","cpu_s":1},"aggregate":{"outcome":"pass","cpu_s":6},"io":{"outcome":"pass","cpu_s":3}},
+   "baseline":["smoke","io","aggregate"],"candidate":["smoke","aggregate","io"]}
+]

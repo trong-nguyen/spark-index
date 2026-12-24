@@ -1,0 +1,180 @@
+{
+  "code": {
+    "hit1": {
+      "n": 452,
+      "baseline": 0.23009,
+      "candidate": 0.32522,
+      "delta": 0.09513,
+      "gains": 65,
+      "losses": 22,
+      "interval95": [
+        0.06332,
+        0.12613
+      ],
+      "block_size": 10,
+      "draws": 5000
+    },
+    "hit5": {
+      "n": 452,
+      "baseline": 0.45575,
+      "candidate": 0.60177,
+      "delta": 0.14602,
+      "gains": 84,
+      "losses": 18,
+      "interval95": [
+        0.11038,
+        0.18202
+      ],
+      "block_size": 10,
+      "draws": 5000
+    },
+    "recall5": {
+      "n": 452,
+      "baseline": 0.28235,
+      "candidate": 0.40344,
+      "delta": 0.12109,
+      "gains": 125,
+      "losses": 34,
+      "interval95": [
+        0.09046,
+        0.1537
+      ],
+      "block_size": 10,
+      "draws": 5000
+    },
+    "mrr": {
+      "n": 452,
+      "baseline": 0.34566,
+      "candidate": 0.45497,
+      "delta": 0.10931,
+      "gains": 200,
+      "losses": 72,
+      "interval95": [
+        0.086,
+        0.1325
+      ],
+      "block_size": 10,
+      "draws": 5000
+    },
+    "by_repo_hit5": {
+      "delta": {
+        "n": 98,
+        "wins": 20,
+        "losses": 2
+      },
+      "gluten": {
+        "n": 83,
+        "wins": 14,
+        "losses": 1
+      },
+      "livy": {
+        "n": 69,
+        "wins": 17,
+        "losses": 5
+      },
+      "spark": {
+        "n": 103,
+        "wins": 23,
+        "losses": 4
+      },
+      "velox": {
+        "n": 99,
+        "wins": 10,
+        "losses": 6
+      }
+    },
+    "input_digests": [
+      "e7e895744341098fda522f8051f88f87ca4c043c85adc3f7290151fdbee60544",
+      "e7e895744341098fda522f8051f88f87ca4c043c85adc3f7290151fdbee60544"
+    ]
+  },
+  "test": {
+    "hit1": {
+      "n": 337,
+      "baseline": 0.41246,
+      "candidate": 0.48665,
+      "delta": 0.07418,
+      "gains": 41,
+      "losses": 16,
+      "interval95": [
+        0.03916,
+        0.11215
+      ],
+      "block_size": 10,
+      "draws": 5000
+    },
+    "hit5": {
+      "n": 337,
+      "baseline": 0.69139,
+      "candidate": 0.74184,
+      "delta": 0.05045,
+      "gains": 24,
+      "losses": 7,
+      "interval95": [
+        0.0142,
+        0.08696
+      ],
+      "block_size": 10,
+      "draws": 5000
+    },
+    "recall5": {
+      "n": 337,
+      "baseline": 0.52425,
+      "candidate": 0.57645,
+      "delta": 0.0522,
+      "gains": 49,
+      "losses": 26,
+      "interval95": [
+        0.02498,
+        0.07874
+      ],
+      "block_size": 10,
+      "draws": 5000
+    },
+    "mrr": {
+      "n": 337,
+      "baseline": 0.54381,
+      "candidate": 0.59621,
+      "delta": 0.0524,
+      "gains": 97,
+      "losses": 49,
+      "interval95": [
+        0.03079,
+        0.0773
+      ],
+      "block_size": 10,
+      "draws": 5000
+    },
+    "by_repo_hit5": {
+      "delta": {
+        "n": 70,
+        "wins": 6,
+        "losses": 0
+      },
+      "gluten": {
+        "n": 54,
+        "wins": 6,
+        "losses": 1
+      },
+      "livy": {
+        "n": 32,
+        "wins": 3,
+        "losses": 2
+      },
+      "spark": {
+        "n": 99,
+        "wins": 5,
+        "losses": 3
+      },
+      "velox": {
+        "n": 82,
+        "wins": 4,
+        "losses": 1
+      }
+    },
+    "input_digests": [
+      "627930e8f73ded31dc6c6cac21fbcbcf224892fdd1ef007c8ebb6a3f40dfd547",
+      "627930e8f73ded31dc6c6cac21fbcbcf224892fdd1ef007c8ebb6a3f40dfd547"
+    ]
+  }
+}

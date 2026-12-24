@@ -4,6 +4,7 @@ for key in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS"):
     os.environ[key]="1"
 from collections import Counter,defaultdict
 import json
+from hashlib import sha256
 import math
 from pathlib import Path
 import sqlite3
@@ -103,7 +104,10 @@ def cases(repo,kind,db,rows,stats):
         else:
             ids,x=retriever.features(q,sources)
             y=np.array([int(idx in actual) for idx in ids])
-            yield held,repo,row["sha"],x,y,len(actual)
+            label=dict(repo=repo,kind=kind,base=rows[CUTOFF]["sha"],title=q,sources=sources,
+                       targets=sorted(retriever.paths[idx] for idx in actual))
+            case_digest=sha256(json.dumps(label,sort_keys=True).encode()).hexdigest()
+            yield held,repo,row["sha"],x,y,len(actual),case_digest
         if not held:
             retriever.update(paths)
 
@@ -118,11 +122,11 @@ def fit(data):
 
 def measure(data,model):
     outcomes=[]
-    for held,repo,sha,x,y,targets in data:
+    for held,repo,sha,x,y,targets,case_digest in data:
         if not held:
             continue
         scores=np.column_stack([x[:,:7],model.predict_proba(x[:,:-1])[:,1]])
-        row=dict(repo=repo,sha=sha,targets=targets,candidates=int(y.sum()))
+        row=dict(repo=repo,sha=sha,case_digest=case_digest,targets=targets,candidates=int(y.sum()))
         for i,key in enumerate(METHODS):
             # Single-view scores must break ties by path, not by fusion rank.
             # See path_order feature appended when collecting benchmark data.

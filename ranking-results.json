@@ -325,7 +325,7 @@
         }
       }
     },
-    "seconds": 10.73
+    "seconds": 11.28
   },
   "test": {
     "task": "test",
@@ -654,6 +654,6 @@
         }
       }
     },
-    "seconds": 10.65
+    "seconds": 11.2
   }
 }
