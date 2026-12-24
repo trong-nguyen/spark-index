@@ -1,0 +1,751 @@
+{
+  "digest": "6be077aa409764b06f169a0f1fe3601404302e422340c7f520e78f4a88edcae6",
+  "paired_seconds": {
+    "n": 120,
+    "baseline": 1.90857,
+    "candidate": 1.54355,
+    "delta": -0.36502,
+    "interval95": [
+      -0.38156,
+      -0.34768
+    ],
+    "block_size": 10,
+    "draws": 5000,
+    "faster": 119,
+    "slower": 1
+  },
+  "steps": [
+    {
+      "repo": "fleet",
+      "step": 1,
+      "baseline": 2.44,
+      "candidate": 1.757
+    },
+    {
+      "repo": "fleet",
+      "step": 2,
+      "baseline": 1.764,
+      "candidate": 1.572
+    },
+    {
+      "repo": "fleet",
+      "step": 3,
+      "baseline": 2.052,
+      "candidate": 1.689
+    },
+    {
+      "repo": "fleet",
+      "step": 4,
+      "baseline": 1.542,
+      "candidate": 1.151
+    },
+    {
+      "repo": "fleet",
+      "step": 5,
+      "baseline": 1.747,
+      "candidate": 1.19
+    },
+    {
+      "repo": "fleet",
+      "step": 6,
+      "baseline": 2.182,
+      "candidate": 1.85
+    },
+    {
+      "repo": "fleet",
+      "step": 7,
+      "baseline": 2.355,
+      "candidate": 1.836
+    },
+    {
+      "repo": "fleet",
+      "step": 8,
+      "baseline": 1.697,
+      "candidate": 1.341
+    },
+    {
+      "repo": "fleet",
+      "step": 9,
+      "baseline": 2.046,
+      "candidate": 1.617
+    },
+    {
+      "repo": "fleet",
+      "step": 10,
+      "baseline": 2.109,
+      "candidate": 1.76
+    },
+    {
+      "repo": "fleet",
+      "step": 11,
+      "baseline": 2.063,
+      "candidate": 1.877
+    },
+    {
+      "repo": "fleet",
+      "step": 12,
+      "baseline": 1.851,
+      "candidate": 1.551
+    },
+    {
+      "repo": "fleet",
+      "step": 13,
+      "baseline": 1.597,
+      "candidate": 1.265
+    },
+    {
+      "repo": "fleet",
+      "step": 14,
+      "baseline": 2.146,
+      "candidate": 1.794
+    },
+    {
+      "repo": "fleet",
+      "step": 15,
+      "baseline": 2.133,
+      "candidate": 1.784
+    },
+    {
+      "repo": "fleet",
+      "step": 16,
+      "baseline": 1.666,
+      "candidate": 1.311
+    },
+    {
+      "repo": "fleet",
+      "step": 17,
+      "baseline": 1.942,
+      "candidate": 1.825
+    },
+    {
+      "repo": "fleet",
+      "step": 18,
+      "baseline": 1.971,
+      "candidate": 1.68
+    },
+    {
+      "repo": "fleet",
+      "step": 19,
+      "baseline": 1.904,
+      "candidate": 1.485
+    },
+    {
+      "repo": "fleet",
+      "step": 20,
+      "baseline": 1.581,
+      "candidate": 1.148
+    },
+    {
+      "repo": "fleet",
+      "step": 21,
+      "baseline": 2.387,
+      "candidate": 1.878
+    },
+    {
+      "repo": "fleet",
+      "step": 22,
+      "baseline": 2.064,
+      "candidate": 1.645
+    },
+    {
+      "repo": "fleet",
+      "step": 23,
+      "baseline": 2.16,
+      "candidate": 1.788
+    },
+    {
+      "repo": "fleet",
+      "step": 24,
+      "baseline": 2.462,
+      "candidate": 2.152
+    },
+    {
+      "repo": "fleet",
+      "step": 25,
+      "baseline": 1.419,
+      "candidate": 1.073
+    },
+    {
+      "repo": "fleet",
+      "step": 26,
+      "baseline": 1.875,
+      "candidate": 1.547
+    },
+    {
+      "repo": "fleet",
+      "step": 27,
+      "baseline": 1.76,
+      "candidate": 1.477
+    },
+    {
+      "repo": "fleet",
+      "step": 28,
+      "baseline": 1.372,
+      "candidate": 0.951
+    },
+    {
+      "repo": "fleet",
+      "step": 29,
+      "baseline": 1.631,
+      "candidate": 1.262
+    },
+    {
+      "repo": "fleet",
+      "step": 30,
+      "baseline": 1.952,
+      "candidate": 1.627
+    },
+    {
+      "repo": "fleet",
+      "step": 31,
+      "baseline": 1.78,
+      "candidate": 1.399
+    },
+    {
+      "repo": "fleet",
+      "step": 32,
+      "baseline": 1.984,
+      "candidate": 1.611
+    },
+    {
+      "repo": "fleet",
+      "step": 33,
+      "baseline": 2.067,
+      "candidate": 1.681
+    },
+    {
+      "repo": "fleet",
+      "step": 34,
+      "baseline": 1.714,
+      "candidate": 1.326
+    },
+    {
+      "repo": "fleet",
+      "step": 35,
+      "baseline": 2.048,
+      "candidate": 1.696
+    },
+    {
+      "repo": "fleet",
+      "step": 36,
+      "baseline": 1.857,
+      "candidate": 1.624
+    },
+    {
+      "repo": "fleet",
+      "step": 37,
+      "baseline": 1.903,
+      "candidate": 1.501
+    },
+    {
+      "repo": "fleet",
+      "step": 38,
+      "baseline": 1.819,
+      "candidate": 1.502
+    },
+    {
+      "repo": "fleet",
+      "step": 39,
+      "baseline": 1.866,
+      "candidate": 1.436
+    },
+    {
+      "repo": "fleet",
+      "step": 40,
+      "baseline": 2.081,
+      "candidate": 1.672
+    },
+    {
+      "repo": "fleet",
+      "step": 41,
+      "baseline": 1.84,
+      "candidate": 1.34
+    },
+    {
+      "repo": "fleet",
+      "step": 42,
+      "baseline": 2.055,
+      "candidate": 1.695
+    },
+    {
+      "repo": "fleet",
+      "step": 43,
+      "baseline": 1.634,
+      "candidate": 1.308
+    },
+    {
+      "repo": "fleet",
+      "step": 44,
+      "baseline": 1.856,
+      "candidate": 1.484
+    },
+    {
+      "repo": "fleet",
+      "step": 45,
+      "baseline": 2.114,
+      "candidate": 1.765
+    },
+    {
+      "repo": "fleet",
+      "step": 46,
+      "baseline": 2.246,
+      "candidate": 1.836
+    },
+    {
+      "repo": "fleet",
+      "step": 47,
+      "baseline": 1.922,
+      "candidate": 1.613
+    },
+    {
+      "repo": "fleet",
+      "step": 48,
+      "baseline": 1.887,
+      "candidate": 1.597
+    },
+    {
+      "repo": "fleet",
+      "step": 49,
+      "baseline": 1.592,
+      "candidate": 1.253
+    },
+    {
+      "repo": "fleet",
+      "step": 50,
+      "baseline": 1.653,
+      "candidate": 1.24
+    },
+    {
+      "repo": "fleet",
+      "step": 51,
+      "baseline": 1.709,
+      "candidate": 1.365
+    },
+    {
+      "repo": "fleet",
+      "step": 52,
+      "baseline": 1.49,
+      "candidate": 1.225
+    },
+    {
+      "repo": "fleet",
+      "step": 53,
+      "baseline": 2.156,
+      "candidate": 1.755
+    },
+    {
+      "repo": "fleet",
+      "step": 54,
+      "baseline": 1.73,
+      "candidate": 1.303
+    },
+    {
+      "repo": "fleet",
+      "step": 55,
+      "baseline": 1.876,
+      "candidate": 1.595
+    },
+    {
+      "repo": "fleet",
+      "step": 56,
+      "baseline": 1.877,
+      "candidate": 1.47
+    },
+    {
+      "repo": "fleet",
+      "step": 57,
+      "baseline": 1.774,
+      "candidate": 1.404
+    },
+    {
+      "repo": "fleet",
+      "step": 58,
+      "baseline": 1.472,
+      "candidate": 1.098
+    },
+    {
+      "repo": "fleet",
+      "step": 59,
+      "baseline": 1.892,
+      "candidate": 1.483
+    },
+    {
+      "repo": "fleet",
+      "step": 60,
+      "baseline": 1.892,
+      "candidate": 1.46
+    },
+    {
+      "repo": "fleet",
+      "step": 61,
+      "baseline": 1.638,
+      "candidate": 1.258
+    },
+    {
+      "repo": "fleet",
+      "step": 62,
+      "baseline": 1.757,
+      "candidate": 1.445
+    },
+    {
+      "repo": "fleet",
+      "step": 63,
+      "baseline": 1.739,
+      "candidate": 1.441
+    },
+    {
+      "repo": "fleet",
+      "step": 64,
+      "baseline": 1.746,
+      "candidate": 1.416
+    },
+    {
+      "repo": "fleet",
+      "step": 65,
+      "baseline": 1.86,
+      "candidate": 1.481
+    },
+    {
+      "repo": "fleet",
+      "step": 66,
+      "baseline": 2.03,
+      "candidate": 1.653
+    },
+    {
+      "repo": "fleet",
+      "step": 67,
+      "baseline": 2.074,
+      "candidate": 1.746
+    },
+    {
+      "repo": "fleet",
+      "step": 68,
+      "baseline": 1.568,
+      "candidate": 1.212
+    },
+    {
+      "repo": "fleet",
+      "step": 69,
+      "baseline": 2.211,
+      "candidate": 1.875
+    },
+    {
+      "repo": "fleet",
+      "step": 70,
+      "baseline": 1.698,
+      "candidate": 1.307
+    },
+    {
+      "repo": "fleet",
+      "step": 71,
+      "baseline": 2.039,
+      "candidate": 1.655
+    },
+    {
+      "repo": "fleet",
+      "step": 72,
+      "baseline": 2.329,
+      "candidate": 1.919
+    },
+    {
+      "repo": "fleet",
+      "step": 73,
+      "baseline": 2.672,
+      "candidate": 2.343
+    },
+    {
+      "repo": "fleet",
+      "step": 74,
+      "baseline": 2.311,
+      "candidate": 1.93
+    },
+    {
+      "repo": "fleet",
+      "step": 75,
+      "baseline": 2.289,
+      "candidate": 1.957
+    },
+    {
+      "repo": "fleet",
+      "step": 76,
+      "baseline": 1.567,
+      "candidate": 1.173
+    },
+    {
+      "repo": "fleet",
+      "step": 77,
+      "baseline": 1.616,
+      "candidate": 1.197
+    },
+    {
+      "repo": "fleet",
+      "step": 78,
+      "baseline": 1.795,
+      "candidate": 1.44
+    },
+    {
+      "repo": "fleet",
+      "step": 79,
+      "baseline": 1.828,
+      "candidate": 1.349
+    },
+    {
+      "repo": "fleet",
+      "step": 80,
+      "baseline": 2.213,
+      "candidate": 1.785
+    },
+    {
+      "repo": "fleet",
+      "step": 81,
+      "baseline": 1.519,
+      "candidate": 1.189
+    },
+    {
+      "repo": "fleet",
+      "step": 82,
+      "baseline": 2.559,
+      "candidate": 2.069
+    },
+    {
+      "repo": "fleet",
+      "step": 83,
+      "baseline": 1.816,
+      "candidate": 1.431
+    },
+    {
+      "repo": "fleet",
+      "step": 84,
+      "baseline": 2.558,
+      "candidate": 2.086
+    },
+    {
+      "repo": "fleet",
+      "step": 85,
+      "baseline": 1.672,
+      "candidate": 1.329
+    },
+    {
+      "repo": "fleet",
+      "step": 86,
+      "baseline": 1.753,
+      "candidate": 1.445
+    },
+    {
+      "repo": "fleet",
+      "step": 87,
+      "baseline": 1.964,
+      "candidate": 1.593
+    },
+    {
+      "repo": "fleet",
+      "step": 88,
+      "baseline": 1.726,
+      "candidate": 1.471
+    },
+    {
+      "repo": "fleet",
+      "step": 89,
+      "baseline": 2.189,
+      "candidate": 1.774
+    },
+    {
+      "repo": "fleet",
+      "step": 90,
+      "baseline": 2.225,
+      "candidate": 1.65
+    },
+    {
+      "repo": "fleet",
+      "step": 91,
+      "baseline": 2.197,
+      "candidate": 1.782
+    },
+    {
+      "repo": "fleet",
+      "step": 92,
+      "baseline": 2.195,
+      "candidate": 1.943
+    },
+    {
+      "repo": "fleet",
+      "step": 93,
+      "baseline": 2.076,
+      "candidate": 1.796
+    },
+    {
+      "repo": "fleet",
+      "step": 94,
+      "baseline": 1.947,
+      "candidate": 1.712
+    },
+    {
+      "repo": "fleet",
+      "step": 95,
+      "baseline": 1.724,
+      "candidate": 1.307
+    },
+    {
+      "repo": "fleet",
+      "step": 96,
+      "baseline": 2.142,
+      "candidate": 1.579
+    },
+    {
+      "repo": "fleet",
+      "step": 97,
+      "baseline": 1.571,
+      "candidate": 1.215
+    },
+    {
+      "repo": "fleet",
+      "step": 98,
+      "baseline": 1.632,
+      "candidate": 1.202
+    },
+    {
+      "repo": "fleet",
+      "step": 99,
+      "baseline": 1.794,
+      "candidate": 1.384
+    },
+    {
+      "repo": "fleet",
+      "step": 100,
+      "baseline": 1.576,
+      "candidate": 1.196
+    },
+    {
+      "repo": "fleet",
+      "step": 101,
+      "baseline": 1.788,
+      "candidate": 1.42
+    },
+    {
+      "repo": "fleet",
+      "step": 102,
+      "baseline": 1.573,
+      "candidate": 1.204
+    },
+    {
+      "repo": "fleet",
+      "step": 103,
+      "baseline": 1.81,
+      "candidate": 1.483
+    },
+    {
+      "repo": "fleet",
+      "step": 104,
+      "baseline": 1.814,
+      "candidate": 1.402
+    },
+    {
+      "repo": "fleet",
+      "step": 105,
+      "baseline": 1.719,
+      "candidate": 1.751
+    },
+    {
+      "repo": "fleet",
+      "step": 106,
+      "baseline": 2.197,
+      "candidate": 1.944
+    },
+    {
+      "repo": "fleet",
+      "step": 107,
+      "baseline": 1.593,
+      "candidate": 1.296
+    },
+    {
+      "repo": "fleet",
+      "step": 108,
+      "baseline": 1.963,
+      "candidate": 1.591
+    },
+    {
+      "repo": "fleet",
+      "step": 109,
+      "baseline": 2.215,
+      "candidate": 1.914
+    },
+    {
+      "repo": "fleet",
+      "step": 110,
+      "baseline": 1.975,
+      "candidate": 1.576
+    },
+    {
+      "repo": "fleet",
+      "step": 111,
+      "baseline": 1.763,
+      "candidate": 1.484
+    },
+    {
+      "repo": "fleet",
+      "step": 112,
+      "baseline": 2.25,
+      "candidate": 1.907
+    },
+    {
+      "repo": "fleet",
+      "step": 113,
+      "baseline": 1.802,
+      "candidate": 1.455
+    },
+    {
+      "repo": "fleet",
+      "step": 114,
+      "baseline": 2.003,
+      "candidate": 1.704
+    },
+    {
+      "repo": "fleet",
+      "step": 115,
+      "baseline": 1.953,
+      "candidate": 1.385
+    },
+    {
+      "repo": "fleet",
+      "step": 116,
+      "baseline": 1.54,
+      "candidate": 1.164
+    },
+    {
+      "repo": "fleet",
+      "step": 117,
+      "baseline": 1.906,
+      "candidate": 1.557
+    },
+    {
+      "repo": "fleet",
+      "step": 118,
+      "baseline": 2.277,
+      "candidate": 1.959
+    },
+    {
+      "repo": "fleet",
+      "step": 119,
+      "baseline": 1.664,
+      "candidate": 1.297
+    },
+    {
+      "repo": "fleet",
+      "step": 120,
+      "baseline": 1.752,
+      "candidate": 1.378
+    }
+  ],
+  "baseline_seconds": {
+    "n": 120,
+    "median": 1.875,
+    "p95": 2.355,
+    "max": 2.672
+  },
+  "delta_seconds": {
+    "n": 120,
+    "median": 1.502,
+    "p95": 1.944,
+    "max": 2.343
+  }
+}

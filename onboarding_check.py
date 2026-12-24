@@ -23,7 +23,7 @@ with TemporaryDirectory() as tmp:
                                        text=True)
 
     def ingest(target):
-        file.write_text(json.dumps(dict(scope="fixture",repositories=specs)))
+        file.write_text(json.dumps(dict(scope="fixture",repositories=specs,tree_delta=True)))
         run(target,"index",file)
         return json.loads((target/"runs.jsonl").read_text().splitlines()[-1])
 
@@ -32,6 +32,7 @@ with TemporaryDirectory() as tmp:
         spec["commit"]=pins[spec["id"][7:]]["sha"]
     update=ingest(staged)
     print(update["stages"])
+    assert all(r["mode"]=="tree_delta" for r in update["stages"])
     assert all(r["extracted"]==0 for r in ingest(staged)["stages"])
     ingest(clean)
     assert digest(staged/".cache/index.sqlite")==digest(clean/".cache/index.sqlite")

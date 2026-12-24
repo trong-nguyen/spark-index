@@ -49,6 +49,29 @@ class LocalTests(unittest.TestCase):
             self.assertEqual(db.execute("SELECT COUNT(*) FROM chunks WHERE chunks MATCH 'new'").fetchone()[0],1)
             db.close()
 
+    def test_delta_invalidates_old_and_new(self):
+        from delta_inventory import apply
+        old={"before.py":("abc","python")}
+        with self.assertRaises(ValueError):
+            apply(old,[("after.py",None,("new","python")),("before.py","wrong",None)])
+        self.assertEqual(old,{"before.py":("abc","python")})
+        apply(old,[("before.py","abc",None),("after.py",None,("new","python"))])
+        self.assertEqual(old,{"after.py":("new","python")})
+
+    def test_stale_delta_reverts_to_full(self):
+        from indexer import SCHEMA,plan
+        db=sqlite3.connect(":memory:")
+        db.executescript(SCHEMA)
+        db.execute("INSERT INTO pins VALUES('example','v1','origin')")
+        db.execute("INSERT INTO files(repo,path,blob) VALUES('example','a.py','abc')")
+        with patch("delta_inventory.diff_records",return_value=[("a.py","unexpected",None)]):
+            with patch("indexer.tree",return_value=[]) as full:
+                old,entries,mode=plan(db,"example",dict(sha="v2",url="origin"),True)
+                self.assertEqual(mode,"full")
+                self.assertIn("a.py",old)
+                full.assert_called_once()
+        db.close()
+
     def test_insert_delete_hunks(self):
         with patch("review.git_bytes",side_effect=[b"demo\0",b"@@ -1,0 +2,2 @@\n@@ -17,3 +19,0 @@"]):
             self.assertEqual(changes("repo","a","b"),{"demo":{"before":[[17,19]],"after":[[2,3]]}})

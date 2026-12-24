@@ -65,7 +65,7 @@ Every response includes a snapshot token, policy ID, schema version, authorizati
 6. Write immutable delta segments and deletion markers. Verify counts, row-level permissions, artifact hashes, anchor tests and an independent sample of recomputed facts. Compare-and-swap the head manifest only if the expected generation still matches. Old readers retain leases until completion.
 7. Compact when measured read amplification or delta depth crosses its threshold. Compare canonical digests before switching. Garbage-collect unreferenced data after leases expire, subject to retention and deletion policy.
 
-This is the path to replace the current full-tree manifest scan, per-file parser work, SQLite mutation and whole-catalog refresh. The separate delta_inventory.py experiment times path inventory only. Production activation also needs writer failure tests, backpressure, integration checks and a safe rollback.
+The CLI now supports opt-in delta discovery. The separate delta_inventory.py experiment times path inventory only. paired_update.py measures whole core updates including SQLite and syntax extraction. The secondary catalogs still rebuild in batches. Production activation also needs writer failure tests, backpressure, integration checks and a safe rollback.
 
 ## 4. Preventively address scale bottlenecks
 

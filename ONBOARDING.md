@@ -67,6 +67,10 @@ The web field assumes GitHub-compatible /blob/ links. For Azure DevOps or anothe
 - Use a clean instance for an analyzer, schema, profile or identity change, repository removal, permission revocation or branch-line change. Disable affected access immediately when permissions change. Apply the organization's retention procedure to every old copy, including temporary backups and derived data.
 - For a new fork, give it a unique ID and capture its approved upstream and merge base outside the source CLI. Validate branch-specific overrides. The public reuse experiment does not automatically share cache entries across restricted instances.
 
+### Opt-in tree delta
+
+After a verified initial build, add a top-level JSON boolean `"tree_delta": true` to the complete manifest. Check runs.jsonl for each repository. An unchanged SHA should say unchanged. A new SHA with a valid prior pin and matching input IDs should say tree_delta. A new project, missing base or preimage mismatch should say full. This optimization relies on a complete, unchanged parser profile. A repeated SHA fast path cannot detect a corrupt index or a changed analyzer. Retain independent clean rebuilds. To revert, remove the option and run a full inventory. Use a new directory for a clean rebuild.
+
 ## 5. Production handoff checklist
 
 Publish the manifest digest, supported and excluded paths, query evidence, incremental-vs-clean comparison, per-language issues, permission tests, owner sign-off and fallback policy. Keep review results advisory until the evaluation gates in [VALIDATION.md](VALIDATION.md) pass. See [SCALE.md](SCALE.md) for the distributed target architecture.

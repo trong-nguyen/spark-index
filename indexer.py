@@ -125,11 +125,38 @@ def remove(db, fid):
     db.execute("DELETE FROM files WHERE id=?",(fid,))
 
 
-def update(db,repo,spec,pool):
+def plan(db,repo,spec,delta):
+    previous=db.execute("SELECT sha,url FROM pins WHERE repo=?",(repo,)).fetchone()
+    if delta and previous and previous[1]==spec["url"]:
+        if previous[0]==spec["sha"]:
+            return {},[],"unchanged"
+        from delta_inventory import diff_records
+        try:
+            # No mutations until the entire delta and all preimages have been checked.
+            old={}
+            pending=[]
+            for path,preimage,entry in diff_records(repo,previous[0],spec["sha"]):
+                current=db.execute("SELECT id,blob FROM files WHERE repo=? AND path=?",
+                                   (repo,path)).fetchone()
+                if preimage!=(current[1] if current else None):
+                    raise ValueError("preimage mismatch")
+                if current:
+                    old[path]=current
+                if entry:
+                    pending.append((path,*entry))
+            return old,pending,"tree_delta"
+        except (ValueError,subprocess.CalledProcessError):
+            # Missing base object, broken preimage or unrepresentable pathname.
+            pass
+    old={p:(i,b) for i,p,b in db.execute("SELECT id,path,blob FROM files WHERE repo=?",(repo,))}
+    return old,tree(repo,spec["sha"]),"full"
+
+
+def update(db,repo,spec,pool,delta=False):
     tic = time.perf_counter()
-    old = {p:(i,b) for i,p,b in db.execute("SELECT id,path,blob FROM files WHERE repo=?",(repo,))}
+    old,entries,mode=plan(db,repo,spec,delta)
     pending = []
-    for path,oid,lang in tree(repo,spec["sha"]):
+    for path,oid,lang in entries:
         prev = old.pop(path,None)
         if prev and prev[1]==oid:
             continue
@@ -149,10 +176,10 @@ def update(db,repo,spec,pool):
                 cid = db.execute("INSERT INTO chunks VALUES(?,?,?,?,?)",(fid,*chunk)).lastrowid
                 db.execute("INSERT INTO owned VALUES(?,?)",(fid,cid))
     db.execute("INSERT OR REPLACE INTO pins VALUES(?,?,?)",(repo,spec["sha"],spec["url"]))
-    return dict(repo=repo,extracted=len(pending),deleted=len(old),seconds=round(time.perf_counter()-tic,3))
+    return dict(repo=repo,mode=mode,extracted=len(pending),deleted=len(old),seconds=round(time.perf_counter()-tic,3))
 
 
-def build(path=DB,pins=None,workers=6):
+def build(path=DB,pins=None,workers=6,delta=False):
     pins = pins or json.loads(LOCK.read_text())
     start = time.perf_counter()
     db = sqlite3.connect(path)
@@ -161,7 +188,7 @@ def build(path=DB,pins=None,workers=6):
     stats = []
     with db, ProcessPoolExecutor(workers) as pool:
         for repo,spec in sorted(pins.items()):
-            stats.append(update(db,repo,spec,pool))
+            stats.append(update(db,repo,spec,pool,delta))
             print(stats[-1],flush=True)
     totals = {t:db.execute("SELECT count(*) FROM "+t).fetchone()[0]
               for t in ("files","symbols","owned")}
@@ -175,8 +202,9 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--db",type=Path,default=DB)
     p.add_argument("--report",type=Path)
+    p.add_argument("--delta",action="store_true")
     opts=p.parse_args()
-    result=build(opts.db)
+    result=build(opts.db,delta=opts.delta)
     print(result)
     if opts.report:
         opts.report.write_text(json.dumps(result,indent=2)+"\n")

@@ -2,6 +2,13 @@
 
 Local, read-only proof of concept for tracing features to source, finding evidence for a line and suggesting test files. Five public repositories are pinned in [sources.json](sources.json). Nothing here changes their CI. This is independent of Ollama. No LLM credentials, private code or cloud inference are needed.
 
+## Operating guides
+
+- [Onboard authorized mirrors and forks](ONBOARDING.md)
+- [Measure improvements and validate actual CI decisions](VALIDATION.md)
+- [Design for dozens of repositories and independent access domains](SCALE.md)
+- [Record a baseline and candidate](EXPERIMENT.md)
+
 ## Start the prepared Windows pilot
 
 In PowerShell 7, from this folder:
@@ -57,17 +64,20 @@ On a clean Windows machine with Python 3.12, Git and PowerShell 7:
 
 Bootstrap fetches public code from the pinned SHAs, trains the local ranker and writes new measurements. Run it in a separate clone to preserve the measured reports. The optional **-Google** switch also installs Google YDF into .ydf and runs the comparison. The Windows 3.12 wheel used here was 0.8.0. If the configured mirror cannot serve it, the default ranker needs no YDF. **-Refresh** resolves new branch tips and replaces sources.json. Revalidate anchors and tests on new revisions. Never refresh during a flight.
 
-For an incremental update after fetch, run indexer.py on the existing index. It enumerates repository trees and re-extracts changed file contents. Within a transaction, deleting or changing a path retracts its owned symbols and chunks first. Afterward rerun registry.py, history.py, ranking.py, learn.py and intent.py. Only the core index has incremental maintenance. The secondary catalogs and ML benchmarks are batch stages. When changing parsers, schema or tokenization, build a fresh cache in a separate folder. No automatic invalidation for analyzer changes is implemented.
+For an incremental update after fetch, run indexer.py on the existing index. By default it enumerates repository trees and re-extracts changed file contents. Within a transaction, deleting or changing a path retracts its owned symbols and chunks first. Afterward rerun registry.py, history.py, ranking.py, learn.py and intent.py. Only the core index has incremental maintenance. The secondary catalogs and ML benchmarks are batch stages. When changing parsers, schema or tokenization, build a fresh cache in a separate folder. No automatic invalidation for analyzer changes is implemented.
 
 The working directory must be this folder. Cache files and virtual environments are excluded from Git. Upstream data remains in bare repositories. No upstream build scripts are invoked. The CLI and local caches are for trusted operators. Do not expose the loopback service to other users or point the fetcher at untrusted manifests.
 
 ## Validation commands
 
-    & $py -m unittest -v test_index.py
+    & $py -m unittest -v test_index test_compare
     & $py check.py
     & $py smoke.py
     & $py flight.py --label mycheck --steps 3
     & $py reuse.py
+    & $py compare.py
+    & $py delta_inventory.py
+    & $py paired_update.py
 
 Use a fresh label for each flight. The reuse benchmark measures a separate syntax fingerprint cache. A repeat with an already populated reuse.sqlite measures a warm pass. The browser smoke test uses an optional Playwright 1.66.0 environment and installed Edge. Start it with the dashboard stopped.
 

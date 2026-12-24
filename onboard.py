@@ -76,7 +76,7 @@ def ingest(file):
     pins=materialize(manifest)
     if not Path("features.psv").exists():
         Path("features.psv").write_text("")
-    stats=build(DB,pins)
+    stats=build(DB,pins,delta=manifest.get("tree_delta",False))
     Path("sources.json").write_text(json.dumps(pins,indent=2,sort_keys=True)+"\n")
     report=dict(scope=manifest["scope"],pins=pins,**stats)
     with Path("runs.jsonl").open("a") as f:
