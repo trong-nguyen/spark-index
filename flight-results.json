@@ -1,0 +1,147 @@
+{
+  "index_steps": 120,
+  "elapsed_s": 28201.95,
+  "incremental_s": {
+    "n": 120,
+    "median": 1.903,
+    "p95": 2.424,
+    "max": 2.929
+  },
+  "files_reparsed": 5503,
+  "files_deleted": 870,
+  "canonical_match": true,
+  "digest": "6be077aa409764b06f169a0f1fe3601404302e422340c7f520e78f4a88edcae6",
+  "review_steps": 120,
+  "review_match": true,
+  "coverage": {
+    "changes": 600,
+    "with_feature_links": 93,
+    "with_cross_repo_candidates": 15,
+    "changed_paths": 10291,
+    "unmapped_non_test_paths": 6060,
+    "changed_test_paths": 4089,
+    "paths_with_links": 142
+  },
+  "rankings": {
+    "code": {
+      "delta": {
+        "eligible": 98,
+        "boosted_hit5": 70,
+        "fusion_hit5": 54,
+        "boosted_only": 18,
+        "fusion_only": 2,
+        "skip_no_prior_target": 21,
+        "skip_large_change": 1
+      },
+      "overall": {
+        "eligible": 465,
+        "boosted_hit5": 304,
+        "fusion_hit5": 231,
+        "boosted_only": 89,
+        "fusion_only": 16,
+        "skip_no_prior_target": 129,
+        "skip_large_change": 6
+      },
+      "gluten": {
+        "eligible": 89,
+        "boosted_hit5": 50,
+        "fusion_hit5": 35,
+        "boosted_only": 17,
+        "fusion_only": 2,
+        "skip_no_prior_target": 28,
+        "skip_large_change": 3
+      },
+      "livy": {
+        "eligible": 72,
+        "boosted_hit5": 51,
+        "fusion_hit5": 43,
+        "boosted_only": 13,
+        "fusion_only": 5,
+        "skip_no_prior_target": 48
+      },
+      "spark": {
+        "skip_no_prior_target": 16,
+        "eligible": 104,
+        "boosted_hit5": 69,
+        "fusion_hit5": 48,
+        "boosted_only": 24,
+        "fusion_only": 3
+      },
+      "velox": {
+        "eligible": 102,
+        "boosted_hit5": 64,
+        "fusion_hit5": 51,
+        "boosted_only": 17,
+        "fusion_only": 4,
+        "skip_no_prior_target": 16,
+        "skip_large_change": 2
+      }
+    },
+    "test": {
+      "delta": {
+        "eligible": 70,
+        "boosted_hit5": 56,
+        "fusion_hit5": 53,
+        "boosted_only": 4,
+        "fusion_only": 1,
+        "skip_no_prior_target": 36,
+        "skip_empty_input": 13,
+        "skip_large_change": 1
+      },
+      "overall": {
+        "eligible": 362,
+        "boosted_hit5": 273,
+        "fusion_hit5": 261,
+        "boosted_only": 22,
+        "fusion_only": 10,
+        "skip_no_prior_target": 174,
+        "skip_empty_input": 58,
+        "skip_large_change": 6
+      },
+      "gluten": {
+        "eligible": 64,
+        "boosted_hit5": 37,
+        "fusion_hit5": 32,
+        "boosted_only": 6,
+        "fusion_only": 1,
+        "skip_no_prior_target": 39,
+        "skip_empty_input": 14,
+        "skip_large_change": 3
+      },
+      "livy": {
+        "skip_no_prior_target": 71,
+        "skip_empty_input": 11,
+        "eligible": 38,
+        "boosted_hit5": 31,
+        "fusion_hit5": 31,
+        "boosted_only": 2,
+        "fusion_only": 2
+      },
+      "spark": {
+        "skip_no_prior_target": 9,
+        "eligible": 100,
+        "boosted_hit5": 65,
+        "fusion_hit5": 64,
+        "boosted_only": 6,
+        "fusion_only": 5,
+        "skip_empty_input": 11
+      },
+      "velox": {
+        "eligible": 90,
+        "boosted_hit5": 84,
+        "fusion_hit5": 81,
+        "boosted_only": 4,
+        "fusion_only": 1,
+        "skip_no_prior_target": 19,
+        "skip_empty_input": 9,
+        "skip_large_change": 2
+      }
+    }
+  },
+  "step_compute_s": {
+    "n": 120,
+    "median": 25.02,
+    "p95": 33.62,
+    "max": 280.3
+  }
+}

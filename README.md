@@ -2,6 +2,8 @@
 
 Local, read-only proof of concept for tracing features to source, finding evidence for a line and suggesting test files. Five public repositories are pinned in [sources.json](sources.json). Nothing here changes their CI. This is independent of Ollama. No LLM credentials, private code or cloud inference are needed.
 
+[Pilot results and decision](PILOT-REPORT.md)
+
 ## Operating guides
 
 - [Onboard authorized mirrors and forks](ONBOARDING.md)
@@ -100,3 +102,4 @@ The two review buttons show saved public commits from the measured walk. The reg
 ## Improving the next version
 
 [Review queue](REVIEW-QUEUE.md) lists the five most frequently unmapped code paths per project from the original public replay. Recreate it from .cache/walk with gaps.py. These paths are development leads. Measure improvements on new sealed cases.
+
