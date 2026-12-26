@@ -11,7 +11,7 @@ from registry import Registry
 from search import Search,tokens
 from indexer import CACHE,terms
 
-SIGNALS=("path","stem","character","body","symbols","prior")
+from signals import FEATURES, RAW as SIGNALS, inputs
 
 
 class Pilot:
@@ -27,6 +27,8 @@ class Pilot:
             if self.history[repo][0]["sha"]!=spec["sha"]:
                 raise RuntimeError("Stale history. Run history.py after refresh.")
         for kind in ("code","test"):
+            if tuple(expected[kind].get("features", FEATURES)) != FEATURES:
+                raise RuntimeError("Model schema mismatch. Retrain with learn.py.")
             raw=(CACHE/(kind+".json")).read_text()
             if sha256(raw.encode()).hexdigest()!=expected[kind]["tree_digest"]:
                 raise RuntimeError("Tree checksum differs. Run learn.py before using the pilot.")
@@ -53,7 +55,7 @@ class Pilot:
         r=self.retrievers[key]
         query=" ".join(terms(Path(p).stem) for p in sorted(set(sources))) if sources else terms(title)
         ids,x=r.features(query,list(dict.fromkeys(sources)))
-        scores=score(self.models[kind],x[:,:-1])
+        scores=score(self.models[kind],inputs(x))
         hits=[]
         for i in np.lexsort((ids,-scores))[:k]:
             path=r.paths[ids[i]]

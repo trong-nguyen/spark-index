@@ -5,6 +5,7 @@ import sqlite3
 import subprocess
 import sys
 import time
+from signals import FEATURES, inputs
 from ranking import BASE,HISTORY,CUTOFF,fit,cases,Counter,np
 from indexer import CACHE
 from hashlib import sha256
@@ -52,15 +53,15 @@ def train(kind,google):
     trees=export(model)
     train=[row for row in data if not row[0]]
     test=[row for row in data if row[0]]
-    x=np.vstack([r[3][:,:-1] for r in test])
+    x=np.vstack([inputs(r[3]) for r in test])
     logits=score(trees,x)+model._baseline_prediction.item()
     np.testing.assert_allclose(logits,model.decision_function(x),atol=1e-9)
     raw=json.dumps(trees,separators=(",",":"))
     (CACHE/(kind+".json")).write_text(raw)
-    results=dict(evaluated=len(test),train=len(train),tree_digest=sha256(raw.encode()).hexdigest())
+    results=dict(features=FEATURES,evaluated=len(test),train=len(train),tree_digest=sha256(raw.encode()).hexdigest())
     scores={"boosted":logits}
     if google:
-        np.savez(CACHE/(kind+".npz"),x=np.vstack([r[3][:,:-1] for r in train]),
+        np.savez(CACHE/(kind+".npz"),x=np.vstack([inputs(r[3]) for r in train]),
                  y=np.hstack([r[4] for r in train]),
                  group=np.hstack([np.repeat(i,len(r[4])) for i,r in enumerate(train)]),test=x)
         python=Path(".ydf/Scripts/python.exe" if sys.platform=="win32" else ".ydf/bin/python")

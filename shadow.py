@@ -11,6 +11,7 @@ from history import HISTORY,BASE,CUTOFF,LOCK
 from indexer import build, CACHE, DB, terms
 from ranking import Retriever, np
 from learn import score
+from signals import inputs as model_inputs
 from review import Snapshot,review
 
 
@@ -29,7 +30,7 @@ def predict(view,kind,repo,rows,i,model):
     for older in reversed(rows[i+1:]):
         r.update(older["paths"])
     ids,x=r.features(title,inputs)
-    predicted=score(model,x[:,:-1])
+    predicted=score(model,model_inputs(x))
     record=dict(targets=targets)
     for name,values in [("fusion",x[:,6]),("boosted",predicted)]:
         paths=[r.paths[ids[j]] for j in np.lexsort((ids,-values))[:5]]

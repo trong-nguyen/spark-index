@@ -12,6 +12,7 @@ import time
 import numpy as np
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
+from signals import inputs, ceiling
 from history import BASE,HISTORY,CUTOFF
 from indexer import DB,terms
 
@@ -117,7 +118,7 @@ def fit(data):
     y=np.hstack([case[4] for case in data if not case[0]])
     model=HistGradientBoostingClassifier(max_iter=70,max_leaf_nodes=9,
         learning_rate=.08,l2_regularization=2,early_stopping=False,random_state=17)
-    return model.fit(x[:,:-1],y)
+    return model.fit(inputs(x),y)
 
 
 def measure(data,model):
@@ -125,7 +126,7 @@ def measure(data,model):
     for held,repo,sha,x,y,targets,case_digest in data:
         if not held:
             continue
-        scores=np.column_stack([x[:,:7],model.predict_proba(x[:,:-1])[:,1]])
+        scores=np.column_stack([x[:,:7],model.predict_proba(inputs(x))[:,1]])
         row=dict(repo=repo,sha=sha,case_digest=case_digest,targets=targets,candidates=int(y.sum()))
         for i,key in enumerate(METHODS):
             # Single-view scores must break ties by path, not by fusion rank.
@@ -163,7 +164,7 @@ def evaluate(kind):
         if subset:
             byrepo[repo]=dict(n=len(subset),metrics=summary(subset))
     report=dict(task=kind,train_queries=sum(not c[0] for c in data),evaluated=len(results),
-                excluded_and_total=dict(stats),metrics=summary(results),by_repo=byrepo,
+                excluded_and_total=dict(stats),shortlist=ceiling(results),metrics=summary(results),by_repo=byrepo,
                 seconds=round(time.perf_counter()-t,2))
     Path(f".cache/{kind}-outcomes.json").write_text(json.dumps(results))
     return report
