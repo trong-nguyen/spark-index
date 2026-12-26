@@ -1,5 +1,7 @@
 # Spark Index
 
+**Starting with new repositories?** Follow [the dataset workflow](DATASETS.md) and [agent handoff](agent.md). Run `python demo.py` after installing requirements to exercise cross-repository impact and test retrieval without the pilot data. The instructions below describe the original public pilot.
+
 Local, read-only proof of concept for tracing features to source, finding evidence for a line and suggesting test files. Five public repositories are pinned in [sources.json](sources.json). Nothing here changes their CI. This is independent of Ollama. No LLM credentials, private code or cloud inference are needed.
 
 [Pilot results and decision](PILOT-REPORT.md)
