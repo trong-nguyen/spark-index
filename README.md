@@ -24,6 +24,8 @@ Run commands from the repository root with Python 3.12. Use module names, for ex
 
 ## Operating guides
 
+Start with [the shared review and testing design](docs/REVIEW-CONTEXT.md) for the 99% target and independent benchmark.
+
 - [Onboard authorized mirrors and forks](docs/ONBOARDING.md)
 - [Measure improvements and validate actual CI decisions](docs/VALIDATION.md)
 - [Design for dozens of repositories and independent access domains](docs/SCALE.md)

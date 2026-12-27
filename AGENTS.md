@@ -4,6 +4,8 @@ Work from https://github.com/trong-nguyen/spark-index on main. The next dataset 
 
 ## First hour
 
+Start with [the shared review and testing design](docs/REVIEW-CONTEXT.md) for the 99% target and independent benchmark.
+
 1. Read [the replacement workflow](docs/DATASETS.md), [onboarding](docs/ONBOARDING.md) and [evaluation safeguards](docs/VALIDATION.md). Check git status and keep local operator data outside the public repository.
 2. Install requirements and run the offline tests and demo in DATASETS.md. No public clones are required. Six additional snapshot tests require the original pilot cache.
 3. Agree on the scope, release combination, available inputs and label definitions. When inputs are unavailable, work on adapters using synthetic fixtures. Never fabricate real measurements.
