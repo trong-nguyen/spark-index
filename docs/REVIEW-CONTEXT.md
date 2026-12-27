@@ -14,6 +14,45 @@ A contract is a checkable expectation under stated conditions. For example, deci
 
 Record the release manifest, artifact and line or symbol, evidence source, configuration, observation time and verification status on each relationship. Keep predicted, observed and human-confirmed claims distinct. Glean and Velox links above are project documentation. The proposed integration remains future work.
 
+## Coverage and cost matrix
+
+Read across a row to choose complementary methods. **E** supplies evidence for that dimension, **R** ranks existing candidates, **–** means no direct support. These are proposed roles, not measured coverage percentages.
+
+| Coverage dimension | Glean + compilers | Work items + specs | Runtime traces | SparkFuzz / Velox | APOLLO-style replay | Meta / Google ML |
+|---|---|---|---|---|---|---|
+| Changed symbols, callers and downstream consumers | E | – | E | – | – | R |
+| Feature intent, exceptions and design rationale | – | E | – | – | – | – |
+| Cross-repo and language boundaries | E | E | E | – | – | R |
+| Executed paths and test-to-code links | – | – | E | – | – | R |
+| Output, exception and plan differences | – | – | E | E | – | – |
+| Rare input and configuration interactions | – | E | E | E | – | R |
+| Performance regressions across revisions | – | – | E | – | E | – |
+| Release compatibility | E | E | – | E | E | R |
+| Which tests expose a regression | – | – | – | E | E | R |
+
+Static cross-language links require explicit bridges. Release comparisons require a pinned build matrix. Trace evidence requires appropriate instrumentation and paired runs for differences. R outside test selection is a proposed extension using linked tests as pointers to consumers, releases or scenarios. The papers did not validate those review tasks.
+
+| Method | Setup effort | Recurring compute | Dominant cost and control |
+|---|---|---|---|
+| Glean-style semantic index | High | Medium | Compiler builds and symbol storage. Reuse unchanged artifacts. |
+| Work items and specifications | Medium | Low | API access, identity resolution and human verification. Sync deltas. |
+| Coverage and tracing | High | Low for imports, high for new runs | Instrumentation and trace storage. Sample normal CI. |
+| SparkFuzz / Velox-style testing | Medium | High | Engine executions per seed and configuration. Save minimized failures. |
+| APOLLO-style replay | High | Very high | Repeated paired runs and revision builds. Bisect confirmed slowdowns only. |
+| Meta boosted trees | Medium | Low | Historical CI labels and CPU training. Reuse features across targets. |
+| Google neural test ranking | High | Medium | Dependency analysis, training and high fan-out scoring. Batch by change. |
+| Pilot YDF LambdaMART | Low with existing features | Low | CPU ranking within a fixed shortlist. Measure missing candidates first. |
+
+Costs are relative planning estimates for comparable workloads. No generative-agent tokens are required for these algorithms. Measure setup hours separately from CPU-hours, GPU-hours, storage, p95 latency and reviewer minutes per 100 changes. Compare additional critical facts recovered and failures caught at equal budgets.
+
+## What ML can contribute
+
+- **[Meta, Predictive Test Selection](https://arxiv.org/pdf/1810.05286)** used gradient-boosted trees to score change/test pairs from dependency distance, path overlap, churn and past failures. Its deployment halved testing infrastructure cost while retaining over 95% of individual failures and over 99.9% of faulty changes. Use this as the first supervised baseline once reliable CI labels exist.
+- **[Google, Regression Test Selection at Scale](https://storage.googleapis.com/gweb-research2023-media/pubtools/1048985.pdf)** studied neural ranking for widely shared libraries. Across ten libraries averaging 220,000 tests, a 2,000-test budget caught regressions for 40% of failing commits. Try this for high fan-out changes after measuring the tree baseline. The studies used different budgets and populations, so their percentages cannot rank the methods.
+- **[Pilot YDF experiment](EVALUATION.md)** used Google's open-source implementation of LambdaMART to order candidate files using edit history. It predicts edited files, a different task from predicting failing tests. Train a separate review ranker on independently judged facts. Always surface critical invariants and unresolved dependencies even when their model scores are low.
+
+For example, a decimal change might lead through a compiler reference to a Gluten consumer. A work item explains overflow semantics, a trace confirms native execution, and a generated boundary input exposes a mismatch. ML can prioritize that consumer's tests on the next change. Only the evidence and independent review establish whether the brief was complete.
+
 ## Define an absolute baseline within a bounded scope
 
 1. Choose one release-compatible Spark → Gluten → Velox stack and one feature family. Freeze the revisions, flags, datasets, scenarios, seeds, observation rules and review budget before scoring.
