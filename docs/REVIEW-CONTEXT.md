@@ -32,16 +32,33 @@ Read across a row to choose complementary methods. **E** supplies evidence for t
 
 Static cross-language links require explicit bridges. Release comparisons require a pinned build matrix. Trace evidence requires appropriate instrumentation and paired runs for differences. R outside test selection is a proposed extension using linked tests as pointers to consumers, releases or scenarios. The papers did not validate those review tasks.
 
-| Method | Setup effort | Recurring compute | Dominant cost and control |
-|---|---|---|---|
-| Glean-style semantic index | High | Medium | Compiler builds and symbol storage. Reuse unchanged artifacts. |
-| Work items and specifications | Medium | Low | API access, identity resolution and human verification. Sync deltas. |
-| Coverage and tracing | High | Low for imports, high for new runs | Instrumentation and trace storage. Sample normal CI. |
-| SparkFuzz / Velox-style testing | Medium | High | Engine executions per seed and configuration. Save minimized failures. |
-| APOLLO-style replay | High | Very high | Repeated paired runs and revision builds. Bisect confirmed slowdowns only. |
-| Meta boosted trees | Medium | Low | Historical CI labels and CPU training. Reuse features across targets. |
-| Google neural test ranking | High | Medium | Dependency analysis, training and high fan-out scoring. Batch by change. |
-| Pilot YDF LambdaMART | Low with existing features | Low | CPU ranking within a fixed shortlist. Measure missing candidates first. |
+### What each method contributes to a review
+
+Use a change to Spark decimal overflow handling as a running example. These are proposed outputs, not observed results. Cost pairs mean **one-time integration effort / recurring compute**. L, M, H and VH mean low, medium, high and very high.
+
+| Reviewer question | Method and input | Evidence to return | Remaining blind spot | Cost |
+|---|---|---|---|---|
+| Which callers depend on the changed method? | Glean-style compiler index over both revisions | Old and new signatures, call sites, overrides and source spans | Reflection and unindexed builds | H / M |
+| Which Gluten releases consume that API? | Resolve build manifests against indexed symbols | Release → artifact version → consuming method and line | Undeclared runtime overrides | H / M |
+| Where does the operation enter Velox? | Join plugin registrations, Substrait mapping and JNI bindings | Ordered Scala → serialized operator → native handler references, marking unresolved hops | A possible route may never execute | H / M |
+| What should overflow do under each flag? | Extract acceptance criteria from specs and work items | Flag, input range, expected result or exception, applicable releases and citation | Stale or conflicting specifications | M / L |
+| Why does a downstream workaround exist? | Link incident reports, PR reviews and fixes | Original reproducer, affected versions and rationale for the guard | Undocumented decisions | M / L |
+| Which tests actually reached this branch? | Import per-test branch coverage | Test ID, build SHA, branch outcome and configuration | Execution alone says nothing about assertions | M / L for imports |
+| Did this run accelerate or fall back? | Correlate plan nodes and native runtime traces | Executed operator, engine, fallback reason and scenario ID | Unsampled configurations | H / H |
+| Which inputs change the SQL result? | SparkFuzz-style generation and paired execution | Reproducible query, input rows, flags and differing values or exceptions | Both versions can share a bug | M / H |
+| Does the result depend on aggregation strategy? | Velox fuzzer over equivalent plans | Seed, input vectors and disagreeing plan variants | Untested operators and unsupported functions | M / H |
+| Which revision introduced a slowdown? | APOLLO-style repeated runs, query reduction and bisection | Reduced workload, latency distribution and first reproducibly slow revision | Environmental noise and interacting commits | H / VH |
+
+### What ML changes in the decision
+
+| Decision | Model inputs | Output used by the agent | Independent check | Cost |
+|---|---|---|---|---|
+| Which dependent tests should run first? | Meta-style boosted trees using graph distance, churn, path overlap and prior failures | Failure score per change/test pair and proposed run order | Failing changes caught and individual failures retained at equal CPU-hours | M / L |
+| Which downstream clients deserve limited CI slots after a shared API change? | Google-style neural ranking using change, dependency and client-test features | Top K client tests within the affected population | Failing commits caught at K, broken down by library and release | H / M |
+| Which files should a reviewer open first? | Pilot YDF LambdaMART using lexical, symbol and co-change signals | Ranked paths from the existing 40-file shortlist | Edited-file recall at 5 versus the shortlist ceiling | L / L |
+| Which contracts belong in a 20-pointer review brief? | Proposed separate ranker using evidence paths and expert relevance labels | Cited facts ordered by relevance, with mandatory critical facts surfaced separately | Expert-judged precision, recall and critical misses on unseen change families | H / M |
+
+**Where to spend compute first.** Import existing coverage before instrumenting new runs. If the native path is missing, trace it before generating more SQL. If the right test never enters the candidate pool, repair graph traversal before retraining. Measure model scoring separately from the cost of running selected tests.
 
 Costs are relative planning estimates for comparable workloads. No generative-agent tokens are required for these algorithms. Measure setup hours separately from CPU-hours, GPU-hours, storage, p95 latency and reviewer minutes per 100 changes. Compare additional critical facts recovered and failures caught at equal budgets.
 
