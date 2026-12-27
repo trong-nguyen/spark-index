@@ -18,7 +18,7 @@ Record the release manifest, artifact and line or symbol, evidence source, confi
 
 Read across a row to choose complementary methods. **E** supplies evidence for that dimension, **R** ranks existing candidates, **–** means no direct support. These are proposed roles, not measured coverage percentages.
 
-| Coverage dimension | Glean + compilers | Work items + specs | Runtime traces | SparkFuzz / Velox | APOLLO-style replay | Meta / Google ML |
+| Coverage dimension | Glean + compilers | Human intent | Runtime traces | SparkFuzz / Velox | APOLLO-style replay | Meta / Google ML |
 |---|---|---|---|---|---|---|
 | Changed symbols, callers and downstream consumers | E | – | E | – | – | R |
 | Feature intent, exceptions and design rationale | – | E | – | – | – | – |
@@ -29,6 +29,8 @@ Read across a row to choose complementary methods. **E** supplies evidence for t
 | Performance regressions across revisions | – | – | E | – | E | – |
 | Release compatibility | E | E | – | E | E | R |
 | Which tests expose a regression | – | – | – | E | E | R |
+
+**Human intent** comes from work items, specs, PR reviews and incident reports. Its advantage is that people have already identified the relevant features, exceptions and cross-repository relationships. Its weakness is inconsistent recording across teams and releases. A missing link does not rule out impact. Cite the author’s original statement and release, distinguish explicit links from inferred ones, and flag conflicting accounts for review.
 
 Static cross-language links require explicit bridges. Release comparisons require a pinned build matrix. Trace evidence requires appropriate instrumentation and paired runs for differences. R outside test selection is a proposed extension using linked tests as pointers to consumers, releases or scenarios. The papers did not validate those review tasks.
 
@@ -41,8 +43,8 @@ Use a change to Spark decimal overflow handling as a running example. These are 
 | Which callers depend on the changed method? | Glean-style compiler index over both revisions | Old and new signatures, call sites, overrides and source spans | Reflection and unindexed builds | H / M |
 | Which Gluten releases consume that API? | Resolve build manifests against indexed symbols | Release → artifact version → consuming method and line | Undeclared runtime overrides | H / M |
 | Where does the operation enter Velox? | Join plugin registrations, Substrait mapping and JNI bindings | Ordered Scala → serialized operator → native handler references, marking unresolved hops | A possible route may never execute | H / M |
-| What should overflow do under each flag? | Extract acceptance criteria from specs and work items | Flag, input range, expected result or exception, applicable releases and citation | Stale or conflicting specifications | M / L |
-| Why does a downstream workaround exist? | Link incident reports, PR reviews and fixes | Original reproducer, affected versions and rationale for the guard | Undocumented decisions | M / L |
+| What should overflow do under each flag? | Human intent from specs and work items | Flag, input range, expected result or exception, applicable releases and citation | Stale or conflicting specifications | M / L |
+| Why does a downstream workaround exist? | Human intent from incident reports and PR reviews | Original reproducer, affected versions and rationale for the guard | Teams link fixes to incidents inconsistently | M / L |
 | Which tests actually reached this branch? | Import per-test branch coverage | Test ID, build SHA, branch outcome and configuration | Execution alone says nothing about assertions | M / L for imports |
 | Did this run accelerate or fall back? | Correlate plan nodes and native runtime traces | Executed operator, engine, fallback reason and scenario ID | Unsampled configurations | H / H |
 | Which inputs change the SQL result? | SparkFuzz-style generation and paired execution | Reproducible query, input rows, flags and differing values or exceptions | Both versions can share a bug | M / H |
@@ -57,6 +59,8 @@ Use a change to Spark decimal overflow handling as a running example. These are 
 | Which downstream clients deserve limited CI slots after a shared API change? | Google-style neural ranking using change, dependency and client-test features | Top K client tests within the affected population | Failing commits caught at K, broken down by library and release | H / M |
 | Which files should a reviewer open first? | Pilot YDF LambdaMART using lexical, symbol and co-change signals | Ranked paths from the existing 40-file shortlist | Edited-file recall at 5 versus the shortlist ceiling | L / L |
 | Which contracts belong in a 20-pointer review brief? | Proposed separate ranker using evidence paths and expert relevance labels | Cited facts ordered by relevance, with mandatory critical facts surfaced separately | Expert-judged precision, recall and critical misses on unseen change families | H / M |
+
+**Human intent costs.** Medium setup effort covers mapping identifiers across trackers and repositories. Incremental imports use little compute. Track reviewer minutes spent resolving inconsistent or missing links separately.
 
 **Where to spend compute first.** Import existing coverage before instrumenting new runs. If the native path is missing, trace it before generating more SQL. If the right test never enters the candidate pool, repair graph traversal before retraining. Measure model scoring separately from the cost of running selected tests.
 
